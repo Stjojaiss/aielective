@@ -23,3 +23,13 @@ Every notable decision with its reasoning. Newest at the bottom. Required for th
 
 **Decision:** Ingest supports md/txt natively, rtf/docx/html via macOS textutil, pdf via pdftotext when installed. Images and pptx deferred.
 **Why:** Ship a working end-to-end loop first, then widen the funnel. textutil and pdftotext keep the zero-dependency rule intact.
+
+## 2026-07-07 · Images via local vision model
+
+**Decision:** Images are transcribed by gemma4:26b (vision-capable, already pulled) through the same Ollama API, then distilled like any text. No OCR library, no cloud vision API.
+**Why:** Keeps the zero-dependency and fully-local rules intact. One code path for all formats: extract text, then distill.
+
+## 2026-07-07 · Wikilinks enforced by prompt, not post-processing
+
+**Decision:** The system prompt demands wikilinks in every note body, with an example. No mechanical post-processing that injects links.
+**Why:** Links should carry meaning, not string matches. Trade-off: small models sometimes produce noisy links ([[curator]] vs [[Curator Agent]]). Cleaning that up is exactly the Curator Agent's job (M2), so the noise becomes test data.
