@@ -46,6 +46,15 @@ git diff vault/    # review the curator's work; git checkout to undo
 
 Contradictions are never resolved automatically: both notes get a warning callout and the pair is listed in `vault/_conflicts.md` for the human to decide.
 
+Ask the vault (CLI or web UI):
+
+```sh
+python3 scripts/query.py "when is the course deadline?"
+python3 scripts/serve.py    # web UI at http://localhost:8765
+```
+
+The Query Agent picks entry notes, Python walks the wikilink graph around them, and the model answers only from that subgraph. Every answer ends with the traversal path, and questions the vault cannot answer are refused instead of guessed.
+
 Interactive agent sessions (custom agents defined in `.opencode/agent/`):
 
 ```sh

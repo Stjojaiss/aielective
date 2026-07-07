@@ -43,3 +43,14 @@ Every notable decision with its reasoning. Newest at the bottom. Required for th
 
 **Decision:** The curator applies changes directly, no interactive confirmation. Review happens via `git diff vault/`, undo via `git checkout`.
 **Why:** An approval prompt per action would make nightly runs impossible. Git gives full auditability for free, and conflicts (the genuinely dangerous case) are never auto-resolved anyway.
+
+## 2026-07-08 · Query: graph traversal instead of RAG chunks
+
+**Decision:** The Query Agent routes the question to entry notes (model), walks the wikilink graph around them in Python (BFS, depth 2, capped), and answers only from that subgraph. Every answer ends with the traversal path. Uncovered questions are refused, not guessed.
+**Why:** This is the project's core claim: answers with receipts. A chunk-based RAG answer cannot say WHY it knows something; a path like [[Deadline]] → [[Presentation Date]] can. Same pattern as the Curator: deterministic graph work in code, narrow judgment jobs for the model.
+**Verified:** deadline question answered correctly AND the planted July 20/27 conflict was surfaced in the answer instead of silently picking a side; "capital of France" was refused.
+
+## 2026-07-08 · Web UI as a single stdlib file
+
+**Decision:** http.server + one embedded HTML page, no framework, no build step.
+**Why:** The UI's only job is the demo: ask, read answer, see the path. A framework would add nothing but submission weight. Zero-dependency rule holds across the whole project.
