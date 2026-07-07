@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Second Brain That Maintains Itself — Pitch</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; }
+  body {
+    font-family: "Avenir Next", Helvetica, Arial, sans-serif;
+    background: #191d27; color: #eceef4;
+  }
+  .deck { height: 100vh; width: 100vw; position: relative; }
+  section {
+    position: absolute; inset: 0; padding: 6vh 9vw;
+    display: none; flex-direction: column; justify-content: center;
+  }
+  section.active { display: flex; }
+  .kicker {
+    font-size: 13px; letter-spacing: 3px; text-transform: uppercase;
+    color: #8fa3ff; font-weight: 700; margin-bottom: 18px;
+  }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 52px; line-height: 1.1; max-width: 900px; margin-bottom: 20px;
+  }
+  h2 {
+    font-family: Georgia, serif; font-size: 38px; margin-bottom: 32px;
+  }
+  p.lead { font-size: 22px; color: #b9c0d4; max-width: 780px; line-height: 1.5; }
+  .chips { display: flex; gap: 10px; margin-top: 28px; }
+  .chip {
+    font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    color: #8fa3ff; border: 1px solid rgba(143,163,255,0.45); border-radius: 99px;
+    padding: 6px 16px;
+  }
+  .pipe { display: flex; align-items: stretch; gap: 0; margin-top: 20px; }
+  .pnode {
+    flex: 1; background: #232837; border: 1px solid #3a4154; border-radius: 12px;
+    padding: 20px 16px; text-align: center;
+  }
+  .pnode.hero { background: #5b7cfa; border-color: #5b7cfa; }
+  .pnode .t { font-weight: 700; font-size: 17px; }
+  .pnode .d { font-size: 13px; color: #9aa1b5; margin-top: 6px; line-height: 1.4; }
+  .pnode.hero .d { color: #e3e8ff; }
+  .parrow { display: flex; align-items: center; padding: 0 12px; color: #5b7cfa; font-size: 22px; }
+  .cards { display: flex; gap: 24px; margin-top: 10px; }
+  .card {
+    flex: 1; background: #232837; border: 1px solid #3a4154; border-radius: 14px;
+    padding: 28px;
+  }
+  .card .n { font-family: Georgia, serif; color: #5b7cfa; font-size: 15px; font-weight: 700; }
+  .card h3 { font-size: 22px; margin: 6px 0 12px; }
+  .card p { font-size: 16px; color: #b9c0d4; line-height: 1.5; }
+  .shot { max-width: 560px; border-radius: 12px; border: 1px solid #3a4154; margin-top: 14px; }
+  .quote {
+    font-family: Georgia, serif; font-size: 26px; line-height: 1.5; max-width: 850px;
+    border-left: 3px solid #5b7cfa; padding-left: 24px; color: #eceef4;
+  }
+  .badgebox {
+    display: inline-block; margin-top: 24px; font-size: 15px; color: #6fe3a1;
+    background: rgba(111,227,161,0.1); border: 1px solid rgba(111,227,161,0.35);
+    border-radius: 8px; padding: 10px 18px;
+  }
+  .num { position: absolute; bottom: 26px; right: 36px; font-size: 13px; color: #5a6070; letter-spacing: 1px; }
+  .hint { position: absolute; bottom: 26px; left: 36px; font-size: 12px; color: #4a5064; }
+  ul.plain { list-style: none; }
+  ul.plain li { font-size: 19px; padding: 6px 0 6px 28px; position: relative; color: #d2d6e2; }
+  ul.plain li::before { content: "▸"; position: absolute; left: 0; color: #5b7cfa; }
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <section class="active">
+    <div class="kicker">Vibe Coding Elective &middot; Hochschule Darmstadt</div>
+    <h1>A Second Brain That Maintains Itself</h1>
+    <p class="lead">A local agentic layer for a personal knowledge vault. It ingests anything, keeps itself clean, and answers with receipts.</p>
+    <div class="chips"><span class="chip">100% local</span><span class="chip">zero cost</span><span class="chip">private by design</span></div>
+  </section>
+
+  <section>
+    <div class="kicker">01 &middot; Problem</div>
+    <h2>Every note-taking system dies the same death.</h2>
+    <ul class="plain">
+      <li>Duplicates pile up</li>
+      <li>Old notes contradict new ones</li>
+      <li>Orphan notes, never linked</li>
+      <li>No honest answer to "what do I actually know about X?"</li>
+    </ul>
+    <p class="lead" style="margin-top:24px">Tools store knowledge. Nobody curates it. I hit this in my own vault weekly.</p>
+  </section>
+
+  <section>
+    <div class="kicker">02 &middot; Idea</div>
+    <h2>An agentic librarian. Three agents, one loop.</h2>
+    <div class="pipe">
+      <div class="pnode"><div class="t">Any Input</div><div class="d">md, pdf, images, slides</div></div>
+      <div class="parrow">&#8594;</div>
+      <div class="pnode"><div class="t">Ingest</div><div class="d">atomic, linked notes</div></div>
+      <div class="parrow">&#8594;</div>
+      <div class="pnode hero"><div class="t">Vault</div><div class="d">knowledge graph</div></div>
+      <div class="parrow">&#8594;</div>
+      <div class="pnode"><div class="t">Query</div><div class="d">graph traversal</div></div>
+      <div class="parrow">&#8594;</div>
+      <div class="pnode"><div class="t">Answer + Path</div><div class="d">with receipts</div></div>
+    </div>
+    <p class="lead" style="margin-top:24px">Curator Agent runs on a schedule: merges, flags, links. The human stays the judge.</p>
+  </section>
+
+  <section>
+    <div class="kicker">03 &middot; More than a RAG demo</div>
+    <h2>RAG solves reading. This solves knowing.</h2>
+    <p class="quote">Consolidation, conflict resolution, forgetting — memory hygiene, an open research problem, tested on a vault I use daily.</p>
+  </section>
+
+  <section>
+    <div class="kicker">Live Demo &middot; 1 of 3</div>
+    <h2>"When is the deadline, and what happens that day?"</h2>
+    <img class="shot" src="demo-shots/1-deadline-conflict.png">
+    <p class="lead" style="margin-top:16px">Correct answer, plus a planted contradiction surfaced instead of silently resolved — with the exact traversal path.</p>
+  </section>
+
+  <section>
+    <div class="kicker">Live Demo &middot; 2 of 3</div>
+    <h2>"Why does the project use local models?"</h2>
+    <img class="shot" src="demo-shots/2-local-models-why.png">
+    <p class="lead" style="margin-top:16px">Answer traced across two linked notes, not one lucky chunk match.</p>
+  </section>
+
+  <section>
+    <div class="kicker">Live Demo &middot; 3 of 3</div>
+    <h2>"What is the capital of France?"</h2>
+    <img class="shot" src="demo-shots/3-refused-out-of-scope.png">
+    <p class="lead" style="margin-top:16px">Refused, not guessed. The vault is the only source of truth.</p>
+  </section>
+
+  <section>
+    <div class="kicker">04 &middot; The lesson</div>
+    <h2>Small models need narrow jobs.</h2>
+    <p class="quote">Every time one model call had to judge content AND track graph structure at once, it silently failed at one of them. Splitting deterministic work (Python) from judgment (model) fixed both, every time.</p>
+    <div class="badgebox">Verified: v1 of the Curator missed a planted date conflict. v2, with the same model, caught it immediately.</div>
+  </section>
+
+  <section>
+    <div class="kicker">05 &middot; Stack</div>
+    <h2>Why local.</h2>
+    <div class="cards">
+      <div class="card"><div class="n">RUNTIME</div><h3>OpenCode</h3><p>Agent orchestration, custom Curator and Query agents.</p></div>
+      <div class="card"><div class="n">INFERENCE</div><h3>Ollama</h3><p>qwen2.5-coder:14b for text, gemma4:26b for vision. Nothing leaves the machine.</p></div>
+      <div class="card"><div class="n">EVERYTHING ELSE</div><h3>Python stdlib</h3><p>Zero pip dependencies, anywhere in the project.</p></div>
+    </div>
+    <p class="lead" style="margin-top:28px">Token economics, privacy, and small-model skill — deliberately, not as a fallback.</p>
+  </section>
+
+  <section>
+    <div class="kicker">06 &middot; Status</div>
+    <h2>M1, M2, M3 shipped. 19 days early.</h2>
+    <ul class="plain">
+      <li>M1 Ingest — any format in, atomic notes out</li>
+      <li>M2 Curator — merge, flag, link, all verified with planted cases</li>
+      <li>M3 Query — graph answers with paths, local web UI</li>
+    </ul>
+    <p class="lead" style="margin-top:24px">Next: run it on real coursework for a week, get genuine (not planted) failure cases for the final evaluation.</p>
+  </section>
+
+  <section>
+    <div class="kicker">Thank you</div>
+    <h2>Questions?</h2>
+    <p class="lead">Repository, decision log, and full journal available for review.</p>
+  </section>
+
+</div>
+<div class="num"></div>
+<div class="hint">&larr; &rarr; or space to navigate</div>
+<script>
+  const sections = document.querySelectorAll("section");
+  let i = 0;
+  const numEl = document.querySelector(".num");
+  function show(n) {
+    sections.forEach(s => s.classList.remove("active"));
+    i = Math.max(0, Math.min(n, sections.length - 1));
+    sections[i].classList.add("active");
+    numEl.textContent = (i + 1) + " / " + sections.length;
+  }
+  document.addEventListener("keydown", e => {
+    if (["ArrowRight", " ", "PageDown"].includes(e.key)) show(i + 1);
+    if (["ArrowLeft", "PageUp"].includes(e.key)) show(i - 1);
+  });
+  document.addEventListener("click", () => show(i + 1));
+  show(0);
+</script>
+</body>
+</html>
