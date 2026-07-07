@@ -37,6 +37,15 @@ OLLAMA_MODEL=qwen2.5:3b python3 scripts/ingest.py   # smaller/faster model
 
 Distilled atomic notes land in `vault/`, processed inputs move to `processed/`.
 
+Run the Curator (duplicates, contradictions, link hygiene):
+
+```sh
+python3 scripts/curate.py
+git diff vault/    # review the curator's work; git checkout to undo
+```
+
+Contradictions are never resolved automatically: both notes get a warning callout and the pair is listed in `vault/_conflicts.md` for the human to decide.
+
 Interactive agent sessions (custom agents defined in `.opencode/agent/`):
 
 ```sh

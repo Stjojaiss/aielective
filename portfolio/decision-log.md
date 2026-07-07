@@ -33,3 +33,13 @@ Every notable decision with its reasoning. Newest at the bottom. Required for th
 
 **Decision:** The system prompt demands wikilinks in every note body, with an example. No mechanical post-processing that injects links.
 **Why:** Links should carry meaning, not string matches. Trade-off: small models sometimes produce noisy links ([[curator]] vs [[Curator Agent]]). Cleaning that up is exactly the Curator Agent's job (M2), so the noise becomes test data.
+
+## 2026-07-07 · Curator: mechanical analysis first, model second
+
+**Decision:** Orphans and broken wikilinks are computed in Python (graph analysis), the model only judges content: what duplicates what, what contradicts what, where a broken link should point. Two focused model calls instead of one big one.
+**Why:** First version asked the model to do everything in one call and it missed a planted date contradiction and misjudged orphans (it cannot see incoming links). Splitting judgment from bookkeeping fixed both: the planted July 20 vs July 27 conflict was caught immediately. Lesson: give small models narrow jobs and do the deterministic work in code.
+
+## 2026-07-07 · Git as the curator's undo button
+
+**Decision:** The curator applies changes directly, no interactive confirmation. Review happens via `git diff vault/`, undo via `git checkout`.
+**Why:** An approval prompt per action would make nightly runs impossible. Git gives full auditability for free, and conflicts (the genuinely dangerous case) are never auto-resolved anyway.
