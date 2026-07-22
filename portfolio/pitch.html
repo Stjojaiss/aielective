@@ -69,6 +69,7 @@
   ul.plain { list-style: none; }
   ul.plain li { font-size: 19px; padding: 6px 0 6px 28px; position: relative; color: #d2d6e2; }
   ul.plain li::before { content: "▸"; position: absolute; left: 0; color: #5b7cfa; }
+  code { font-family: "SF Mono", Menlo, monospace; font-size: 0.9em; color: #8fa3ff; }
 </style>
 </head>
 <body>
@@ -82,7 +83,7 @@
   </section>
 
   <section>
-    <div class="kicker">01 &middot; Problem</div>
+    <div class="kicker">Problem</div>
     <h2>Every note-taking system dies the same death.</h2>
     <ul class="plain">
       <li>Duplicates pile up</li>
@@ -94,7 +95,7 @@
   </section>
 
   <section>
-    <div class="kicker">02 &middot; Idea</div>
+    <div class="kicker">The idea</div>
     <h2>An agentic librarian. Three agents, one loop.</h2>
     <div class="pipe">
       <div class="pnode"><div class="t">Any Input</div><div class="d">md, pdf, images, slides</div></div>
@@ -111,9 +112,42 @@
   </section>
 
   <section>
-    <div class="kicker">03 &middot; More than a RAG demo</div>
+    <div class="kicker">Why this is not RAG</div>
     <h2>RAG solves reading. This solves knowing.</h2>
     <p class="quote">Consolidation, conflict resolution, forgetting — memory hygiene, an open research problem, tested on a vault I use daily.</p>
+  </section>
+
+  <section>
+    <div class="kicker">Agent 1 &middot; Ingest</div>
+    <h2>Drop anything in. Get atomic notes out.</h2>
+    <div class="cards">
+      <div class="card"><div class="n">IN</div><h3>Any format</h3><p>Markdown, text, PDF, PowerPoint, Word, HTML — and photos, transcribed by a local vision model.</p></div>
+      <div class="card"><div class="n">OUT</div><h3>One note per idea</h3><p>Small, self-contained, tagged, wikilinked to notes that already exist. Source attribution on every note.</p></div>
+      <div class="card"><div class="n">COST</div><h3>Zero formatting</h3><p>The file moves to processed/. I never touch the markdown by hand.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">Agent 2 &middot; Curator</div>
+    <h2>The vault cleans itself. I stay the judge.</h2>
+    <ul class="plain">
+      <li><strong>Merges</strong> — notes stating the same idea collapse into the better one, links rewired</li>
+      <li><strong>Contradictions</strong> — flagged in both notes and listed in <code>_conflicts.md</code>, never resolved automatically</li>
+      <li><strong>Link hygiene</strong> — broken wikilinks retargeted, orphan notes reconnected</li>
+    </ul>
+    <p class="lead" style="margin-top:24px">The graph analysis is plain Python. The model only makes judgment calls. The vault is in git, so every curator run is reviewable with <code>git diff</code> and undoable.</p>
+  </section>
+
+  <section>
+    <div class="kicker">Agent 3 &middot; Query</div>
+    <h2>It walks the graph, not the text.</h2>
+    <ul class="plain">
+      <li>Pick 1&ndash;3 entry notes for the question</li>
+      <li>Walk two hops of wikilinks around them, in Python</li>
+      <li>Answer from that subgraph only &mdash; nothing else is in the prompt</li>
+      <li>Print the traversal path, or refuse if the vault does not cover it</li>
+    </ul>
+    <p class="lead" style="margin-top:24px">No embeddings, no vector store. The links I already write are the retrieval index.</p>
   </section>
 
   <section>
@@ -144,14 +178,14 @@
   </section>
 
   <section>
-    <div class="kicker">04 &middot; The lesson</div>
+    <div class="kicker">What building it taught me</div>
     <h2>Small models need narrow jobs.</h2>
     <p class="quote">Every time one model call had to judge content AND track graph structure at once, it silently failed at one of them. Splitting deterministic work (Python) from judgment (model) fixed both, every time.</p>
     <div class="badgebox">Verified: v1 of the Curator missed a planted date conflict. v2, with the same model, caught it immediately.</div>
   </section>
 
   <section>
-    <div class="kicker">05 &middot; Stack</div>
+    <div class="kicker">Stack</div>
     <h2>Why local.</h2>
     <div class="cards">
       <div class="card"><div class="n">RUNTIME</div><h3>OpenCode</h3><p>Agent orchestration, custom Curator and Query agents.</p></div>
@@ -159,17 +193,6 @@
       <div class="card"><div class="n">EVERYTHING ELSE</div><h3>Python stdlib</h3><p>Zero pip dependencies, anywhere in the project.</p></div>
     </div>
     <p class="lead" style="margin-top:28px">Token economics, privacy, and small-model skill — deliberately, not as a fallback.</p>
-  </section>
-
-  <section>
-    <div class="kicker">06 &middot; Status</div>
-    <h2>M1, M2, M3 shipped. 19 days early.</h2>
-    <ul class="plain">
-      <li>M1 Ingest — any format in, atomic notes out</li>
-      <li>M2 Curator — merge, flag, link, all verified with planted cases</li>
-      <li>M3 Query — graph answers with paths, local web UI</li>
-    </ul>
-    <p class="lead" style="margin-top:24px">Next: run it on real coursework for a week, get genuine (not planted) failure cases for the final evaluation.</p>
   </section>
 
   <section>
