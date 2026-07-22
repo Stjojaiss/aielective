@@ -122,6 +122,9 @@ def ask(question: str) -> dict:
         "answer": result.get("answer", "").strip(),
         "covered": bool(result.get("covered")),
         "entries": entries,
+        "used": used,
+        # the walked notes, as titles, so a UI can light up the traversal
+        "walk": [paths[u] for u in used],
         "paths": [" → ".join(f"[[{n}]]" for n in paths[u]) for u in used],
     }
 
