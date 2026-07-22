@@ -39,6 +39,7 @@ Rules:
 - If the notes do not cover it, set answer to exactly what is missing
   and covered to false.
 - If notes contradict each other, present both sides, do not pick one.
+  A contradiction is still an answer from the vault: keep covered true.
 - List every note title you actually used in "used".
 
 Respond with ONLY JSON:
