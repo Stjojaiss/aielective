@@ -65,6 +65,13 @@
     border-radius: 8px; padding: 10px 18px;
   }
   .num { position: absolute; bottom: 26px; right: 36px; font-size: 13px; color: #5a6070; letter-spacing: 1px; }
+  .timer {
+    position: absolute; top: 26px; right: 36px; font-size: 13px;
+    font-variant-numeric: tabular-nums; letter-spacing: 1px;
+    color: #3d4354; opacity: 0; transition: opacity .3s;
+  }
+  .timer.running { opacity: 1; color: #5a6070; }
+  .timer.over { color: #e0736b; opacity: 1; }
   .hint { position: absolute; bottom: 26px; left: 36px; font-size: 12px; color: #4a5064; }
   ul.plain { list-style: none; }
   ul.plain li { font-size: 19px; padding: 6px 0 6px 28px; position: relative; color: #d2d6e2; }
@@ -75,7 +82,9 @@
 <body>
 <div class="deck">
 
-  <section class="active">
+  <!-- ===== main flow: 5 minutes ===== -->
+
+  <section>
     <div class="kicker">Vibe Coding Elective &middot; Hochschule Darmstadt</div>
     <h1>A Second Brain That Maintains Itself</h1>
     <p class="lead">A local agentic layer for a personal knowledge vault. It ingests anything, keeps itself clean, and answers with receipts.</p>
@@ -91,14 +100,14 @@
       <li>Orphan notes, never linked</li>
       <li>No honest answer to "what do I actually know about X?"</li>
     </ul>
-    <p class="lead" style="margin-top:24px">Tools store knowledge. Nobody curates it. I hit this in my own vault weekly.</p>
+    <p class="lead" style="margin-top:24px">Tools store knowledge. Nobody curates it.</p>
   </section>
 
   <section>
-    <div class="kicker">The idea</div>
-    <h2>An agentic librarian. Three agents, one loop.</h2>
+    <div class="kicker">How it works</div>
+    <h2>Three agents, one loop.</h2>
     <div class="pipe">
-      <div class="pnode"><div class="t">Any Input</div><div class="d">md, pdf, images, slides</div></div>
+      <div class="pnode"><div class="t">Any Input</div><div class="d">md, pdf, slides, photos</div></div>
       <div class="parrow">&#8594;</div>
       <div class="pnode"><div class="t">Ingest</div><div class="d">atomic, linked notes</div></div>
       <div class="parrow">&#8594;</div>
@@ -108,80 +117,24 @@
       <div class="parrow">&#8594;</div>
       <div class="pnode"><div class="t">Answer + Path</div><div class="d">with receipts</div></div>
     </div>
-    <p class="lead" style="margin-top:24px">Curator Agent runs on a schedule: merges, flags, links. The human stays the judge.</p>
-  </section>
-
-  <section>
-    <div class="kicker">Why this is not RAG</div>
-    <h2>RAG solves reading. This solves knowing.</h2>
-    <p class="quote">Consolidation, conflict resolution, forgetting — memory hygiene, an open research problem, tested on a vault I use daily.</p>
-  </section>
-
-  <section>
-    <div class="kicker">Agent 1 &middot; Ingest</div>
-    <h2>Drop anything in. Get atomic notes out.</h2>
-    <div class="cards">
-      <div class="card"><div class="n">IN</div><h3>Any format</h3><p>Markdown, text, PDF, PowerPoint, Word, HTML — and photos, transcribed by a local vision model.</p></div>
-      <div class="card"><div class="n">OUT</div><h3>One note per idea</h3><p>Small, self-contained, tagged, wikilinked to notes that already exist. Source attribution on every note.</p></div>
-      <div class="card"><div class="n">COST</div><h3>Zero formatting</h3><p>The file moves to processed/. I never touch the markdown by hand.</p></div>
-    </div>
-  </section>
-
-  <section>
-    <div class="kicker">Agent 2 &middot; Curator</div>
-    <h2>The vault cleans itself. I stay the judge.</h2>
-    <ul class="plain">
-      <li><strong>Merges</strong> — notes stating the same idea collapse into the better one, links rewired</li>
-      <li><strong>Contradictions</strong> — flagged in both notes and listed in <code>_conflicts.md</code>, never resolved automatically</li>
-      <li><strong>Link hygiene</strong> — broken wikilinks retargeted, orphan notes reconnected</li>
+    <ul class="plain" style="margin-top:26px">
+      <li><strong>Ingest</strong> &mdash; anything in, one note per idea out, wikilinked and attributed</li>
+      <li><strong>Curator</strong> &mdash; merges duplicates, flags contradictions, reconnects orphans. Never resolves a conflict on its own</li>
+      <li><strong>Query</strong> &mdash; walks two hops of links and answers from that subgraph only. No embeddings, no vector store</li>
     </ul>
-    <p class="lead" style="margin-top:24px">The graph analysis is plain Python. The model only makes judgment calls. The vault is in git, so every curator run is reviewable with <code>git diff</code> and undoable.</p>
   </section>
 
   <section>
-    <div class="kicker">Agent 3 &middot; Query</div>
-    <h2>It walks the graph, not the text.</h2>
-    <ul class="plain">
-      <li>Pick 1&ndash;3 entry notes for the question</li>
-      <li>Walk two hops of wikilinks around them, in Python</li>
-      <li>Answer from that subgraph only &mdash; nothing else is in the prompt</li>
-      <li>Print the traversal path, or refuse if the vault does not cover it</li>
-    </ul>
-    <p class="lead" style="margin-top:24px">No embeddings, no vector store. The links I already write are the retrieval index.</p>
-  </section>
-
-  <section>
-    <div class="kicker">Demo &middot; recorded run</div>
+    <div class="kicker">Demo</div>
     <h2 style="margin-bottom:18px">Three questions, one local vault.</h2>
     <img class="clip" src="demo/second-brain-demo.gif" alt="Recorded demo: three questions answered from the local vault">
-  </section>
-
-  <section>
-    <div class="kicker">Live Demo &middot; 1 of 3</div>
-    <h2>"When is the deadline, and what happens that day?"</h2>
-    <img class="shot" src="demo-shots/1-deadline-conflict.png">
-    <p class="lead" style="margin-top:16px">Correct answer, plus a planted contradiction surfaced instead of silently resolved — with the exact traversal path.</p>
-  </section>
-
-  <section>
-    <div class="kicker">Live Demo &middot; 2 of 3</div>
-    <h2>"Why does the project use local models?"</h2>
-    <img class="shot" src="demo-shots/2-local-models-why.png">
-    <p class="lead" style="margin-top:16px">Answer traced across two linked notes, not one lucky chunk match.</p>
-  </section>
-
-  <section>
-    <div class="kicker">Live Demo &middot; 3 of 3</div>
-    <h2>"What is the capital of France?"</h2>
-    <img class="shot" src="demo-shots/3-refused-out-of-scope.png">
-    <p class="lead" style="margin-top:16px">Refused, not guessed. The vault is the only source of truth.</p>
   </section>
 
   <section>
     <div class="kicker">What building it taught me</div>
     <h2>Small models need narrow jobs.</h2>
     <p class="quote">Every time one model call had to judge content AND track graph structure at once, it silently failed at one of them. Splitting deterministic work (Python) from judgment (model) fixed both, every time.</p>
-    <div class="badgebox">Verified: v1 of the Curator missed a planted date conflict. v2, with the same model, caught it immediately.</div>
+    <div class="badgebox">The first Curator missed a planted date conflict. After the split, the same model caught it immediately.</div>
   </section>
 
   <section>
@@ -192,7 +145,7 @@
       <div class="card"><div class="n">INFERENCE</div><h3>Ollama</h3><p>qwen2.5-coder:14b for text, gemma4:26b for vision. Nothing leaves the machine.</p></div>
       <div class="card"><div class="n">EVERYTHING ELSE</div><h3>Python stdlib</h3><p>Zero pip dependencies, anywhere in the project.</p></div>
     </div>
-    <p class="lead" style="margin-top:28px">Token economics, privacy, and small-model skill — deliberately, not as a fallback.</p>
+    <p class="lead" style="margin-top:28px">Token economics, privacy, and small-model skill &mdash; deliberately, not as a fallback.</p>
   </section>
 
   <section>
@@ -201,25 +154,106 @@
     <p class="lead">Repository, decision log, and full journal available for review.</p>
   </section>
 
+  <!-- ===== backup: only if a question needs it ===== -->
+
+  <section class="appendix">
+    <div class="kicker">Backup &middot; Agent 1 &middot; Ingest</div>
+    <h2>Drop anything in. Get atomic notes out.</h2>
+    <div class="cards">
+      <div class="card"><div class="n">IN</div><h3>Any format</h3><p>Markdown, text, PDF, PowerPoint, Word, HTML &mdash; and photos, transcribed by a local vision model.</p></div>
+      <div class="card"><div class="n">OUT</div><h3>One note per idea</h3><p>Small, self-contained, tagged, wikilinked to notes that already exist. Source attribution on every note.</p></div>
+      <div class="card"><div class="n">COST</div><h3>Zero formatting</h3><p>The file moves to processed/. I never touch the markdown by hand.</p></div>
+    </div>
+  </section>
+
+  <section class="appendix">
+    <div class="kicker">Backup &middot; Agent 2 &middot; Curator</div>
+    <h2>The vault cleans itself. I stay the judge.</h2>
+    <ul class="plain">
+      <li><strong>Merges</strong> &mdash; notes stating the same idea collapse into the better one, links rewired</li>
+      <li><strong>Contradictions</strong> &mdash; flagged in both notes and listed in <code>_conflicts.md</code>, never resolved automatically</li>
+      <li><strong>Link hygiene</strong> &mdash; broken wikilinks retargeted, orphan notes reconnected</li>
+    </ul>
+    <p class="lead" style="margin-top:24px">The graph analysis is plain Python. The model only makes judgment calls. The vault is in git, so every curator run is reviewable with <code>git diff</code> and undoable.</p>
+  </section>
+
+  <section class="appendix">
+    <div class="kicker">Backup &middot; Agent 3 &middot; Query</div>
+    <h2>It walks the graph, not the text.</h2>
+    <ul class="plain">
+      <li>Pick 1&ndash;3 entry notes for the question</li>
+      <li>Walk two hops of wikilinks around them, in Python</li>
+      <li>Answer from that subgraph only &mdash; nothing else is in the prompt</li>
+      <li>Print the traversal path, or refuse if the vault does not cover it</li>
+    </ul>
+    <p class="lead" style="margin-top:24px">No embeddings, no vector store. The links I already write are the retrieval index.</p>
+  </section>
+
+  <section class="appendix">
+    <div class="kicker">Backup &middot; Why this is not RAG</div>
+    <h2>RAG solves reading. This solves knowing.</h2>
+    <p class="quote">Consolidation, conflict resolution, forgetting &mdash; memory hygiene, an open research problem, tested on a vault I use daily.</p>
+  </section>
+
+  <section class="appendix">
+    <div class="kicker">Backup &middot; Contradiction</div>
+    <h2>"When is the deadline, and what happens that day?"</h2>
+    <img class="shot" src="demo-shots/1-deadline-conflict.png">
+    <p class="lead" style="margin-top:16px">A planted contradiction surfaced instead of silently resolved &mdash; with the exact traversal path.</p>
+  </section>
+
+  <section class="appendix">
+    <div class="kicker">Backup &middot; Multi-hop</div>
+    <h2>"Why does the project use local models?"</h2>
+    <img class="shot" src="demo-shots/2-local-models-why.png">
+    <p class="lead" style="margin-top:16px">Answer traced across two linked notes, not one lucky chunk match.</p>
+  </section>
+
+  <section class="appendix">
+    <div class="kicker">Backup &middot; Refusal</div>
+    <h2>"What is the capital of France?"</h2>
+    <img class="shot" src="demo-shots/3-refused-out-of-scope.png">
+    <p class="lead" style="margin-top:16px">Refused, not guessed. The vault is the only source of truth.</p>
+  </section>
+
 </div>
 <div class="num"></div>
-<div class="hint">&larr; &rarr; or space to navigate</div>
+<div class="timer" id="timer">5:00</div>
+<div class="hint">&larr; &rarr; navigate &middot; T starts the 5 min timer</div>
 <script>
   const sections = document.querySelectorAll("section");
+  const MAIN = document.querySelectorAll("section:not(.appendix)").length;
   let i = 0;
   const numEl = document.querySelector(".num");
   function show(n) {
     sections.forEach(s => s.classList.remove("active"));
     i = Math.max(0, Math.min(n, sections.length - 1));
     sections[i].classList.add("active");
-    numEl.textContent = (i + 1) + " / " + sections.length;
+    numEl.textContent = sections[i].classList.contains("appendix")
+      ? "backup" : (i + 1) + " / " + MAIN;
     // restart the demo GIF from frame 0 every time its slide opens
     const clip = sections[i].querySelector("img.clip");
     if (clip) clip.src = clip.src.split("?")[0] + "?t=" + performance.now();
   }
+  // 5 minute countdown, started with T so it never runs during setup
+  const timerEl = document.getElementById("timer");
+  let left = 300, tick = null;
+  function paint() {
+    const m = Math.floor(Math.abs(left) / 60), s = Math.abs(left) % 60;
+    timerEl.textContent = (left < 0 ? "+" : "") + m + ":" + String(s).padStart(2, "0");
+    timerEl.classList.toggle("over", left < 0);
+  }
+  function toggleTimer() {
+    if (tick) { clearInterval(tick); tick = null; timerEl.classList.remove("running", "over"); left = 300; paint(); return; }
+    timerEl.classList.add("running");
+    paint();
+    tick = setInterval(() => { left -= 1; paint(); }, 1000);
+  }
+
   document.addEventListener("keydown", e => {
     if (["ArrowRight", " ", "PageDown"].includes(e.key)) show(i + 1);
     if (["ArrowLeft", "PageUp"].includes(e.key)) show(i - 1);
+    if (e.key === "t" || e.key === "T") toggleTimer();
   });
   document.addEventListener("click", () => show(i + 1));
   show(0);
