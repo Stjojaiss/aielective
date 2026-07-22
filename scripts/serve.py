@@ -53,7 +53,7 @@ PAGE = """<!doctype html>
             border: 1px solid #2b3245; border-radius: 13px; padding: 20px;
             line-height: 1.6; display: none; font-size: 15px; }
   .paths { margin-top: 14px; font-size: 13px; color: #8fa3ff; line-height: 1.8; }
-  .badge { display: inline-block; margin-top: 12px; font-size: 11px; letter-spacing: 1px;
+  .badge { display: block; width: fit-content; margin-top: 14px; font-size: 11px; letter-spacing: 1px;
            text-transform: uppercase; padding: 3px 10px; border-radius: 99px;
            border: 1px solid #3a4154; color: #9aa1b5; }
 

@@ -55,6 +55,8 @@ python3 scripts/serve.py    # web UI at http://localhost:8765
 
 The Query Agent picks entry notes, Python walks the wikilink graph around them, and the model answers only from that subgraph. Every answer ends with the traversal path, and questions the vault cannot answer are refused instead of guessed.
 
+The web UI draws the vault as a force-directed graph. Ask a question and everything dims except the notes the agent walked: path edges turn green, the entry note pulses. Drag a note to move it, scroll to zoom, hover to trace its links. The picture is built from the same `build_graph()` the agent walks, so it cannot drift from the retrieval.
+
 Interactive agent sessions (custom agents defined in `.opencode/agent/`):
 
 ```sh
