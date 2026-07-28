@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Second Brain That Maintains Itself · Documentation</title>
+<style>
+  /* ============================================================
+     DESIGN SYSTEM
+     Type scale, spacing scale, and colour are defined once here.
+     Every element pulls from these tokens, so the rhythm is
+     consistent across all fifteen pages.
+     ============================================================ */
+  :root {
+    /* colour */
+    --ink:        #16181e;   /* headings */
+    --body:       #2f333d;   /* body text */
+    --soft:       #5b6170;   /* lead, captions */
+    --faint:      #9aa0ac;   /* footer, meta */
+    --line:       #e6e8ef;   /* hairlines */
+    --line-soft:  #eef0f5;
+    --accent:     #3a4bc8;   /* single accent */
+    --accent-2:   #eceffb;   /* accent tint */
+    --panel:      #f6f7fb;   /* panels */
+    --good:       #1a7a4c;
+    --good-2:     #e8f4ee;
+    --warn:       #b0492f;
+    --warn-2:     #fbeee9;
+
+    /* spacing scale (a single 4pt-based rhythm) */
+    --s1: 4px;  --s2: 8px;  --s3: 12px; --s4: 16px;
+    --s5: 24px; --s6: 32px; --s7: 44px;
+
+    --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --mono: "SF Mono", "JetBrains Mono", Menlo, monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--sans);
+    color: var(--body);
+    font-size: 10pt;
+    line-height: 1.6;
+    background: #cdd0d8;
+    counter-reset: pg;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---- page frame ---- */
+  .page {
+    position: relative;
+    width: 210mm;
+    min-height: 297mm;
+    padding: 22mm 24mm 20mm;
+    margin: 9mm auto;
+    background: #fff;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.13);
+    counter-increment: pg;
+  }
+  @page { size: A4; margin: 0; }
+  @media print {
+    body { background: #fff; }
+    .page { margin: 0; box-shadow: none; height: 297mm; overflow: hidden; page-break-after: always; }
+    .page:last-child { page-break-after: auto; }
+  }
+
+  /* ============================================================
+     TYPE SCALE
+     ============================================================ */
+  h1 { font-size: 33pt; line-height: 1.02; letter-spacing: -1px;   font-weight: 700; color: var(--ink); }
+  h2 { font-size: 18pt; line-height: 1.12; letter-spacing: -0.4px; font-weight: 700; color: var(--ink); margin-bottom: var(--s4); }
+  h3 { font-size: 11pt; line-height: 1.3;  letter-spacing: -0.1px; font-weight: 700; color: var(--ink); margin: var(--s5) 0 var(--s2); }
+  p  { margin-bottom: var(--s3); max-width: 68ch; }
+  p:last-of-type { margin-bottom: 0; }
+
+  .kicker {
+    font-size: 8pt; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: var(--s3);
+  }
+  .lead { font-size: 12pt; line-height: 1.5; color: var(--soft); max-width: 60ch; }
+  .small { font-size: 8.8pt; color: var(--soft); }
+  b, strong { font-weight: 600; color: var(--ink); }
+  i { color: inherit; }
+
+  /* accent rule under the cover title */
+  .rule { width: 52px; height: 3px; background: var(--accent); border-radius: 2px; margin: var(--s5) 0; }
+
+  /* ============================================================
+     COVER
+     ============================================================ */
+  .cover-top { margin-top: 30mm; }
+  .chips { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s5); }
+  .chip {
+    font-size: 8pt; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase;
+    color: var(--accent); background: var(--accent-2);
+    border-radius: 100px; padding: 6px 15px;
+  }
+  .meta {
+    display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2) var(--s6);
+    margin-top: var(--s6); font-size: 9pt; color: var(--soft);
+  }
+  .meta b { font-weight: 600; }
+  .meta span { display: block; }
+
+  /* ============================================================
+     COMPONENTS
+     ============================================================ */
+  /* panels + column pairs */
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5); margin: var(--s5) 0; }
+  .panel { background: var(--panel); border-radius: 12px; padding: var(--s5); }
+  .panel .label {
+    font-size: 8pt; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--accent); margin-bottom: var(--s3);
+  }
+  .panel > :last-child { margin-bottom: 0; }
+
+  /* callouts */
+  .callout {
+    border-left: 3px solid var(--accent);
+    background: var(--accent-2);
+    border-radius: 0 10px 10px 0;
+    padding: var(--s4) var(--s5);
+    margin: var(--s5) 0;
+    color: var(--ink);
+    max-width: none;
+  }
+  .callout.good { border-color: var(--good); background: var(--good-2); }
+  .callout.warn { border-color: var(--warn); background: var(--warn-2); }
+  .callout .cap {
+    font-size: 8pt; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--accent); margin-bottom: var(--s2);
+  }
+  .callout.good .cap { color: var(--good); }
+  .callout.warn .cap { color: var(--warn); }
+
+  /* tables */
+  table { border-collapse: collapse; width: 100%; margin: var(--s5) 0; }
+  thead th, tr:first-child th {
+    font-size: 7.8pt; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--faint); text-align: left;
+    padding: 0 14px var(--s2); border-bottom: 1.5px solid var(--line);
+  }
+  td {
+    font-size: 9.5pt; vertical-align: top; text-align: left;
+    padding: var(--s3) 14px; border-bottom: 1px solid var(--line-soft);
+  }
+  td:first-child, th:first-child { padding-left: 0; }
+  td:last-child,  th:last-child  { padding-right: 0; }
+  td b { font-weight: 600; }
+
+  /* pipeline diagram */
+  .flow { display: flex; align-items: stretch; gap: 0; }
+  .flow + .flow { margin-top: var(--s3); }
+  .fnode {
+    flex: 1; background: var(--panel); border-radius: 12px;
+    padding: var(--s4) var(--s3); text-align: center;
+  }
+  .fnode.hero { background: var(--accent); }
+  .fnode .ft { font-weight: 700; font-size: 10pt; color: var(--ink); }
+  .fnode.hero .ft { color: #fff; }
+  .fnode .fd { font-size: 8pt; color: var(--soft); margin-top: var(--s1); line-height: 1.35; }
+  .fnode.hero .fd { color: #dbe0fb; }
+  .farrow { display: flex; align-items: center; padding: 0 var(--s2); color: var(--line); font-size: 15pt; }
+
+  /* figures */
+  figure { margin: var(--s5) 0; }
+  figure img { display: block; width: 100%; border: 1px solid var(--line); border-radius: 8px; }
+  figcaption { font-size: 8.6pt; color: var(--soft); line-height: 1.45; margin-top: var(--s2); max-width: 64ch; }
+  figcaption b { color: var(--ink); }
+
+  /* lists */
+  ul, ol { list-style: none; margin: var(--s3) 0; }
+  li { position: relative; padding: var(--s1) 0 var(--s1) 20px; max-width: 66ch; }
+  ul li::before { content: "\2013"; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+  ol { counter-reset: n; }
+  ol li { counter-increment: n; }
+  ol li::before {
+    content: counter(n); position: absolute; left: 0; top: var(--s1);
+    font-size: 8.5pt; font-weight: 700; color: var(--accent);
+  }
+  .panel ul, .callout ul { margin: 0; }
+
+  /* code */
+  code { font-family: var(--mono); font-size: 0.88em; color: var(--accent); background: var(--accent-2); padding: 1px 5px; border-radius: 4px; }
+  pre {
+    font-family: var(--mono); font-size: 8pt; line-height: 1.5;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+    padding: var(--s4); margin: var(--s4) 0; white-space: pre; overflow: hidden; color: #33373f;
+  }
+  pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+
+  /* KPI row */
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4); margin: var(--s5) 0; }
+  .kpi { text-align: center; background: var(--panel); border-radius: 12px; padding: var(--s5) var(--s3); }
+  .kpi .v { font-size: 26pt; font-weight: 700; color: var(--accent); line-height: 1; letter-spacing: -1px; }
+  .kpi .l { font-size: 8pt; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: var(--soft); margin-top: var(--s3); }
+
+  /* tags */
+  .tag { display: inline-block; font-size: 7.5pt; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; padding: 3px 9px; border-radius: 5px; }
+  .tag.done { background: var(--good-2); color: var(--good); }
+  .tag.open { background: var(--warn-2); color: var(--warn); }
+  h3 .tag { vertical-align: middle; margin-left: var(--s2); }
+
+  /* contents */
+  .toc { margin-top: var(--s4); }
+  .toc a, .toc div { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); padding: var(--s3) 0; border-bottom: 1px solid var(--line-soft); }
+  .toc .t { font-size: 10pt; color: var(--body); }
+  .toc .n { font-size: 9pt; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .toc .dots { flex: 1; border-bottom: 1px dotted var(--line); transform: translateY(-3px); }
+
+  /* section divider inside a page (for pages holding two sections) */
+  .divider { border: 0; border-top: 1px solid var(--line); margin: var(--s6) 0 var(--s5); }
+
+  /* footer */
+  .footer {
+    position: absolute; left: 24mm; right: 24mm; bottom: 13mm;
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 8pt; letter-spacing: 0.4px; color: var(--faint);
+    border-top: 1px solid var(--line); padding-top: var(--s2);
+  }
+  .pn::after { content: "Page " counter(pg) " / 17"; }
+
+  .signoff { text-align: center; background: var(--panel); border-radius: 12px; padding: var(--s5); margin-top: var(--s6); }
+  .signoff p { max-width: none; }
+</style>
+</head>
+<body>
+
+<!-- ============ 1 · COVER ============ -->
+<section class="page">
+  <div class="kicker">Vibe Coding Elective · Hochschule Darmstadt · Project Documentation</div>
+
+  <div class="cover-top">
+    <h1>A Second Brain<br>That Maintains Itself</h1>
+    <div class="rule"></div>
+    <p class="lead">A local agentic curation layer for a personal knowledge vault. It ingests anything, keeps itself clean, and answers with receipts. Everything runs on my own hardware through OpenCode and Ollama. No cloud, no cost, no data leaves the machine.</p>
+
+    <div class="chips">
+      <span class="chip">100% Local</span>
+      <span class="chip">Zero Cost</span>
+      <span class="chip">Private by design</span>
+      <span class="chip">Zero pip dependencies</span>
+    </div>
+
+    <div class="meta">
+      <span><b>Author</b> &nbsp;Johannes Jaissle</span>
+      <span><b>Course</b> &nbsp;Vibe Coding Elective</span>
+      <span><b>Institution</b> &nbsp;Hochschule Darmstadt</span>
+      <span><b>Contact</b> &nbsp;johannes.jaissle@stud.h-da.de</span>
+      <span><b>Repository</b> &nbsp;github.com/zebraaigency-ux/aielective</span>
+      <span><b>Submission</b> &nbsp;July 2026</span>
+    </div>
+  </div>
+
+  <figure style="margin-top: var(--s6); margin-bottom: 0;">
+    <img src="demo-shots/0-graph.png" alt="The vault drawn as a knowledge graph in the local web interface" style="max-height: 44mm; object-fit: cover; object-position: center;">
+    <figcaption>The vault as a knowledge graph in the local web interface. Each node is an atomic note, each edge a link, and any answer lights up only the notes it walked.</figcaption>
+  </figure>
+
+  <div class="footer"><span>A Second Brain That Maintains Itself</span><span class="pn"></span></div>
+</section>
+
+<!-- ============ 2 · CONTENTS + PROBLEM ============ -->
+<section class="page">
+  <div class="kicker">Contents</div>
+  <h2>What is in this document</h2>
+  <div class="toc">
+    <div><span class="t">The problem this project attacks</span><span class="dots"></span><span class="n">03</span></div>
+    <div><span class="t">The idea, three agents in one loop</span><span class="dots"></span><span class="n">04</span></div>
+    <div><span class="t">How the pieces fit together</span><span class="dots"></span><span class="n">05</span></div>
+    <div><span class="t">Why this is more than a RAG demo</span><span class="dots"></span><span class="n">06</span></div>
+    <div><span class="t">Who this is for, and the value it creates</span><span class="dots"></span><span class="n">07</span></div>
+    <div><span class="t">The three agents in detail</span><span class="dots"></span><span class="n">08</span></div>
+    <div><span class="t">The system in action, walked through</span><span class="dots"></span><span class="n">09</span></div>
+    <div><span class="t">Key decisions and their reasoning</span><span class="dots"></span><span class="n">11</span></div>
+    <div><span class="t">The central lesson: small models need narrow jobs</span><span class="dots"></span><span class="n">12</span></div>
+    <div><span class="t">Stack, and why local</span><span class="dots"></span><span class="n">13</span></div>
+    <div><span class="t">What was built and verified</span><span class="dots"></span><span class="n">14</span></div>
+    <div><span class="t">Getting started: run it in five minutes</span><span class="dots"></span><span class="n">15</span></div>
+    <div><span class="t">Rebuild it yourself: the prompts that do the work</span><span class="dots"></span><span class="n">16</span></div>
+    <div><span class="t">Status, limits, and the outlook</span><span class="dots"></span><span class="n">17</span></div>
+  </div>
+
+  <div class="callout" style="margin-top: var(--s7);">
+    <div class="cap">How to read this</div>
+    Pages 3 to 5 are the what and why. Pages 6 to 10 are the how, with the system shown running. Pages 11 to 16 are the reasoning, the stack, the evidence, and the prompts to rebuild it. Every claim was run, not just written.
+  </div>
+
+  <div class="footer"><span>A Second Brain That Maintains Itself</span><span class="pn"></span></div>
+</section>
+
+<!-- ============ 3 · THE PROBLEM ============ -->
+<section class="page">
+  <div class="kicker">The problem</div>
+  <h2>Every note-taking system dies the same death</h2>
+  <p>I run an Obsidian vault as my personal knowledge base, and I keep hitting the wall that every note-taking tool eventually hits. The problem is not storage and it is not search. The problem is that nobody curates the knowledge.</p>
+
+  <div class="cols">
+    <div class="panel">
+      <div class="label">What goes wrong</div>
+      <ul>
+        <li><b>Duplicates pile up.</b> The same idea gets written three times in three notes.</li>
+        <li><b>Old notes contradict new ones.</b> Two notes claim different facts and both look confident.</li>
+        <li><b>Orphan notes go invisible.</b> Nothing links to them, so nobody finds them again.</li>
+        <li><b>No honest answer</b> to the simple question, what do I actually know about this?</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <div class="label">Why search does not fix it</div>
+      <p>Search finds text. It cannot tell you that two notes disagree, it cannot merge a duplicate, and it cannot decide that an old fact was superseded. Those are acts of curation, not retrieval. A tool that only stores and searches will always drift toward mess, because the one job nobody is doing is keeping the knowledge coherent.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="cap">The reframing</div>
+    Tools store knowledge. Nobody curates it. So the project is not another search box. It is an agent that does the curation a human never gets around to doing.
+  </div>
+
+  <div class="footer"><span>A Second Brain That Maintains Itself</span><span class="pn"></span></div>
+</section>
+
+<!-- ============ 3 · IDEA ============ -->
+<section class="page">
+  <div class="kicker">The idea</div>
+  <h2>Three agents, one loop</h2>
+  <p>An agentic librarian sits on top of the vault. You feed it anything. Three agents share the work, each with exactly one job, all running on local models through Ollama and OpenCode.</p>
+
+  <table>
+    <tr><th>Agent</th><th>Job</th><th>Success looks like</th></tr>
+    <tr><td><b>Ingest</b></td><td>Any format in, atomic linked notes out</td><td>Zero manual formatting</td></tr>
+    <tr><td><b>Curator</b></td><td>Merge duplicates, flag contradictions, link orphans</td><td>Vault stays clean without me</td></tr>
+    <tr><td><b>Query</b></td><td>Answer by walking the graph, not by text search</td><td>Every answer shows its source path</td></tr>
+  </table>
+
+  <div class="callout">
+    <div class="cap">The design principle behind all three</div>
+    Do the deterministic, mechanical work in plain Python: graph traversal, link detection, orphan detection. Leave the model exactly one narrow judgment call at a time. This single rule shaped every agent, and the central lesson later shows why it was not optional.
+  </div>
+
+  <h3>The human stays in the loop</h3>
+  <p>The Curator never resolves a contradiction on its own. When two notes disagree, it flags both and lists the pair for me to decide. The system is built to keep the knowledge honest, not to overwrite my judgment with a guess. That boundary is deliberate and it runs through the whole design.</p>
+
+  <div class="footer"><span>A Second Brain That Maintains Itself</span><span class="pn"></span></div>
+</section>
+
+<!-- ============ 4 · HOW THE PIECES FIT ============ -->
+<section class="page">
+  <div class="kicker">The pipeline, step by step</div>
+  <h2>How the pieces fit together</h2>
+  <p>The same three agents, drawn out. The overview first, then the two agents whose internals matter most: what turns any file into linked notes, and how a question becomes an answer with a receipt.</p>
+
+  <figure>
+    <img src="diagrams/arch.png" alt="Architecture overview: any input to Ingest to Vault to Query, with the Curator looping on the Vault">
+  </figure>
+
+  <figure>
+    <img src="diagrams/ingest.png" alt="Ingest pipeline: any file, extract text in Python, distill with the model, atomic linked notes out">
+  </figure>
+
+  <figure>
+    <img src="diagrams/query.png" alt="Query walk: question, pick entry notes with the model, walk two hops in Python, answer from the subgraph with a path receipt">
+  </figure>
+
+  <div class="footer"><span>A Second Brain That Maintains Itself</span><span class="pn"></span></div>
+</section>
+
+<!-- ============ 5 · POSITIONING ============ -->
+<section class="page">
+  <div class="kicker">Positioning</div>
+  <h2>Why this is more than a RAG demo</h2>
+  <p>A standard retrieval pipeline solves <i>reading</i>: embed the documents, search for the relevant chunks, paste them into a prompt, generate an answer. That is a solved problem with good libraries. This project deliberately targets the harder thing next to it.</p>
+
+  <div class="cols">
+    <div class="panel">
+      <div class="label">RAG solves reading</div>
+      <ul>
+        <li>Embed documents into vectors</li>
+        <li>Search for similar chunks</li>
+        <li>Paste chunks into the prompt</li>
+        <li>Generate a fluent answer</li>
+      </ul>
+      <p class="small" style="margin-top: var(--s3);">It can tell you what a document says. It cannot tell you <i>why it knows</i>, and it cannot keep the knowledge base coherent over time.</p>
+    </div>
+    <div class="panel">
+      <div class="label">This solves knowing</div>
+      <ul>
+        <li><b>Consolidation.</b> Merge what is really the same.</li>
+        <li><b>Conflict resolution.</b> Surface contradictions, do not bury them.</li>
+        <li><b>Forgetting.</b> Prune and reconnect what drifted loose.</li>
+        <li><b>Traceability.</b> Every answer shows its path.</li>
+      </ul>
+      <p class="small" style="margin-top: var(--s3);">Agent research calls this <b>memory hygiene</b>. It is an open problem, not tutorial material.</p>
+    </div>
+  </div>
+
+  <div class="callout good">
+    <div class="cap">Why it is an honest testbed</div>
+    The vault under test is one I use every day for real coursework and client work. That means the failure cases are real, not staged for a demo. The academic question the project answers is concrete: how much of this curation can local models on a laptop actually carry today?
+  </div>
+
+  <h3>The claim the whole project rests on</h3>
+  <p>Answers with receipts, not answers with confidence. A chunk-based answer cannot explain itself. A graph path such as <code>[[Deadline]] &rarr; [[Presentation Date]]</code> can. When the vault holds a contradiction, the right behaviour is to surface it, not to pick a side and sound sure. When the vault does not hold a fact at all, the right behaviour is to refuse, not to guess. Both behaviours are built in and both were verified in the evidence section.</p>
+
+  <div class="footer"><span>A Second Brain That Maintains Itself</span><span class="pn"></span></div>
+</section>
+
+<!-- ============ 5 · WHO IT IS FOR ============ -->
+<section class="page">
+  <div class="kicker">The value it creates</div>
+  <h2>Who this is for, and the value it creates</h2>
+  <p>This is not a toy built for one course. It is useful to anyone who accumulates more knowledge than they can hold in their head, and who needs to trust what comes back out. The vault under test is my own, but the shape of the problem is common.</p>
+
+  <table>
+    <tr><th style="width:32%">Who</th><th>Why it helps them</th></tr>
+    <tr>
+      <td><b>Students and researchers</b></td>
+      <td>Years of lecture notes, papers, and ideas pile up faster than anyone can reread them. The system answers from what you actually wrote and shows the source note, so revision and citation start from your own material rather than a search box.</td>
+    </tr>
+    <tr>
+      <td><b>Writers, consultants, and solo creators</b></td>
+      <td>A body of knowledge built over years is only an asset if you can trust it and reuse it. The Curator keeps it coherent, and the same vault later becomes the raw material for guides, courses, and client work.</td>
+    </tr>
+    <tr>
+      <td><b>Privacy-bound fields</b></td>
+      <td>Law, medicine, and therapy cannot send client notes to a cloud model. Because every model call runs locally, this approach fits exactly the settings where the usual cloud tools are not allowed.</td>
+    </tr>
+    <tr>
+      <td><b>The research community</b></td>
+      <td>It is an honest testbed for how far small local models can carry memory hygiene once each job is narrowed. That result is useful well beyond a single vault, and it is the academic contribution of the project.</td>
+    </tr>
+  </table>
+
+  <div class="callout good">
+    <div class="cap">The value in one line</div>
+    Trustworthy answers from your own knowledge, with proof, that keep themselves clean and never leave your machine.
+  </div>
+
+  <h3>Why the honesty is the point</h3>
+  <p>The features that create the value are the same ones that make the system trustworthy. Showing the path means you can check an answer instead of taking it on faith. Refusing to guess means a blank is never dressed up as a fact. Surfacing a contradiction means the system never hides a problem to look confident. For anyone whose decisions rest on their notes, that honesty is worth more than fluency.</p>
+
+  <div class="footer"><span>A Second Brain That Maintains Itself</span><span class="pn"></span></div>
+</section>
+
+<!-- ============ 6 · THE BUILD ============ -->
+<section class="page">
+  <div class="kicker">The build</div>
+  <h2>The three agents in detail</h2>
+
+  <h3>Agent 1 · Ingest <span class="tag done">M1 · shipped</span></h3>
+  <p>Drop any file into <code>inbox/</code>. Ingest extracts its text, distills it into atomic notes, and writes them into the vault as linked markdown. One code path handles every format: extract text first, then distill.</p>
+  <ul>
+    <li>Markdown and plain text are read natively.</li>
+    <li>RTF, DOCX and HTML are converted through the macOS <code>textutil</code> tool.</li>
+    <li>PDF goes through <code>pdftotext</code> when it is installed.</li>
+    <li>Images are transcribed by a local vision-capable model through the same Ollama API, so a photo of a whiteboard becomes text with no cloud OCR.</li>
+  </ul>
+  <p>Wikilinks are demanded by the system prompt with an example, never injected by post-processing, because a link should carry meaning and not just match a string. Small models sometimes produce noisy links, <code>[[curator]]</code> versus <code>[[Curator Agent]]</code>. That noise is not a bug to hide, it becomes test data for the Curator.</p>
+
+  <h3>Agent 2 · Curator <span class="tag done">M2 · shipped</span></h3>
+  <p>The Curator runs on a schedule and keeps the graph clean. It computes orphans and broken links deterministically in Python, then hands the model only the content judgment: what duplicates what, what contradicts what, where a broken link should point. Two focused model calls instead of one large one.</p>
+  <ul>
+    <li>Duplicates are merged.</li>
+    <li>Contradictions are never auto-resolved. Both notes get a warning callout and the pair is listed in <code>vault/_conflicts.md</code> for the human to decide.</li>
+    <li>Changes are applied directly. Review happens through <code>git diff vault/</code>, undo through <code>git checkout</code>. Git is the audit trail and the undo button, so a nightly run needs no approval prompt per action.</li>
+  </ul>
+
+  <h3>Agent 3 · Query <span class="tag done">M3 · shipped</span></h3>
+  <p>Ask a question. The model routes it to entry notes, Python walks the wikilink graph around them (breadth first, depth two, capped), and the model answers only from that subgraph. Every answer ends with the traversal path. Questions the vault cannot answer are refused rather than guessed. A dependency-free web UI at <code>localhost:8765</code> draws the vault as a force directed graph and dims everything except the notes the agent actually walked, built from the same <code>build_graph()</code> the agent uses so the picture can never drift from the retrieval.</p>
+
+  <div class="footer"><span>A Second Brain That Maintains Itself</span><span class="pn"></span></div>
+</section>
+
+<!-- ============ 7 · IN ACTION A ============ -->
+<section class="page">
+  <div class="kicker">The system in action</div>
+  <h2>The system in action, walked through</h2>
+  <p>Everything below is the real local web UI, recorded from the running project. The vault is drawn as a force directed graph. You ask a question, and every note the agent actually walked lights up green while the rest dims. The picture is built from the same graph the agent traverses, so it can never show a path the answer did not take.</p>
+
+  <figure>
+    <img src="demo-shots/1-deadline-conflict.png" alt="A question answered by surfacing a contradiction, with the traversal path shown">
+    <figcaption><b>Contradiction surfaced, not hidden.</b> Asked when the deadline is and what happens that day, the agent walks from <b>Coding Course Final Deadline</b> to <b>Presentation Date July 20</b> (the green path) and reports that the two notes disagree, one saying July 27, the other July 20, instead of silently picking a side. The answer ends with its traversal path and an "answered from vault" receipt.</figcaption>
+  </figure>
+
+  <div class="footer"><span>A Second Brain That Maintains Itself</span><span class="pn"></span></div>
+</section>
+
+<!-- ============ 8 · IN ACTION B ============ -->
+<section class="page">
+  <div class="kicker">The system in action</div>
+  <h2>Multi-hop answers, and honest refusal</h2>
+
+  <figure>
+    <img src="demo-shots/2-local-models-why.png" alt="A multi-hop answer walking two linked notes, with the path shown">
+    <figcaption><b>An answer with receipts.</b> Asked why the project uses local models, the agent hops <b>Token Efficiency and Local Models</b> to <b>Vibe Coding Methodology</b> to <b>Coding Course Final Deadline</b> and answers from that subgraph only. The path under the answer is the receipt: you can see exactly which notes the reasoning stood on, which a chunk based retrieval answer can never show.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="demo-shots/3-refused-out-of-scope.png" alt="The system refusing a question the vault does not cover">
+    <figcaption><b>Refusal instead of a guess.</b> Asked for the capital of France, the system answers that it is missing and not covered in the provided notes, and tags the response "not covered by vault". The fact is trivially known to the underlying model, but it is not in the vault, so the honest answer is to decline. Taken together, these frames are the whole thesis: a clean graph, a surfaced contradiction, a multi-hop answer with a visible path, and an honest refusal, all running on a laptop with no cloud call.</figcaption>
+  </figure>
+
+  <div class="footer"><span>A Second Brain That Maintains Itself</span><span class="pn"></span></div>
+</section>
+
+<!-- ============ 9 · DECISIONS ============ -->
+<section class="page">
+  <div class="kicker">Decisions</div>
+  <h2>Key decisions and their reasoning</h2>
+  <p class="small">The full decision log lives in the portfolio, timestamped, newest at the bottom. These are the decisions that shaped the project most.</p>
+
+  <table>
+    <tr><th style="width:30%">Decision</th><th>Reasoning and trade-off</th></tr>
+    <tr>
+      <td><b>Build a self-maintaining second brain</b></td>
+      <td>It formalizes a real need I hit weekly, instead of inventing a demo. Chosen over an AR field guide, a self-explaining codebase, and an adaptive learning engine because the fit between effort, originality, and personal use was strongest.</td>
+    </tr>
+    <tr>
+      <td><b>Fully local stack</b></td>
+      <td>OpenCode as the runtime, Ollama for models, zero-dependency Python for pipelines. Privacy, zero running cost, and the deliberate exercise of getting real work out of small models. Trade-off accepted openly: local models are weaker than frontier cloud models, and measuring where that ceiling sits is part of the academic outcome.</td>
+    </tr>
+    <tr>
+      <td><b>Vault lives inside the repo</b></td>
+      <td>The submission must include the full project directory, so a self-contained <code>vault/</code> makes the project portable and reviewable while my private Obsidian vault stays private. Pointing the pipeline at another vault later is a one-line change.</td>
+    </tr>
+    <tr>
+      <td><b>Wikilinks by prompt, not post-processing</b></td>
+      <td>Links should carry meaning, not string matches. The resulting noise from small models becomes test data for the Curator rather than a separate problem to solve.</td>
+    </tr>
+    <tr>
+      <td><b>Curator: analysis first, model second</b></td>
+      <td>The first version asked the model to do everything in one call and it missed a planted date contradiction. Splitting deterministic graph work from narrow judgment calls fixed it immediately. This is the project's central lesson.</td>
+    </tr>
+    <tr>
+      <td><b>Git as the curator's undo button</b></td>
+      <td>An approval prompt per action would make scheduled runs impossible. Git gives full auditability for free, and the genuinely dangerous case, a contradiction, is never auto-resolved anyway.</td>
+    </tr>
+    <tr>
+      <td><b>Query by graph traversal, not RAG chunks</b></td>
+      <td>A chunk answer cannot say why it knows something. A path can. Same pattern as the Curator: deterministic graph work in code, narrow judgment for the model.</td>
+    </tr>
+    <tr>
+      <td><b>Web UI as a single stdlib file</b></td>
+      <td><code>http.server</code> plus one embedded HTML page, no framework, no build step. The UI's only job is the demo, and a framework would add nothing but submission weight.</td>
+    </tr>
+  </table>
+
+  <div class="footer"><span>A Second Brain That Maintains Itself</span><span class="pn"></span></div>
+</section>
+
+<!-- ============ 10 · THE LESSON ============ -->
+<section class="page">
+  <div class="kicker">The central lesson</div>
+  <h2>Small models need narrow jobs</h2>
+  <p>This is the most important thing the project taught me, and it is not an abstract principle. It is a debugging habit that fixed real failures.</p>
+
+  <div class="callout warn">
+    <div class="cap">The failure</div>
+    Every place where a single model call was asked to do two things at once, it silently failed at one of them. The Curator judged content and tracked graph structure in one large prompt, and it missed a planted contradiction. Asked to judge duplicates and contradictions together, it caught one and dropped the other.
+  </div>
+
+  <div class="callout good">
+    <div class="cap">The fix</div>
+    Every place where the mechanical part was moved into plain Python (graph traversal, link detection, orphan detection) and the model was left with exactly one narrow judgment call, it succeeded. The second Curator run merged the duplicate correctly and caught the July 20 versus July 27 date conflict, flagging both notes instead of silently picking a side.
+  </div>
+
+  <h3>The division of labour</h3>
+  <table>
+    <tr><th>Give the model</th><th>Give the code</th></tr>
+    <tr><td>Is this a duplicate of that?</td><td>Which notes have no incoming links?</td></tr>
+    <tr><td>Do these two notes contradict?</td><td>Which wikilinks point nowhere?</td></tr>
+    <tr><td>Which entry note fits this question?</td><td>Walk the graph, depth two, from that note.</td></tr>
+    <tr><td>Answer from this subgraph only.</td><td>Collect and cap the subgraph.</td></tr>
+  </table>
+
+  <div class="callout">
+    <div class="cap">Why this is the graded skill</div>
+    The course brief explicitly named token efficiency, local versus cloud weighing, and knowing what small models can do as valuable. This lesson is the practical shape of exactly that, argued from failures I ran and fixed rather than asserted as theory.
+  </div>
+
+  <div class="footer"><span>A Second Brain That Maintains Itself</span><span class="pn"></span></div>
+</section>
+
+<!-- ============ 11 · STACK ============ -->
+<section class="page">
+  <div class="kicker">Stack</div>
+  <h2>Stack, and why local</h2>
+
+  <table>
+    <tr><th style="width:22%">Layer</th><th style="width:24%">Choice</th><th>Role</th></tr>
+    <tr><td><b>Agent runtime</b></td><td>OpenCode</td><td>Interactive agent sessions, custom agents in <code>.opencode/agent/</code></td></tr>
+    <tr><td><b>Inference</b></td><td>Ollama</td><td><code>qwen2.5-coder:14b</code> for text, a local vision model for images, all local</td></tr>
+    <tr><td><b>Data layer</b></td><td>Obsidian vault</td><td>Markdown notes, the graph comes from wikilinks</td></tr>
+    <tr><td><b>Pipelines</b></td><td>Python standard library</td><td>Ingest, curate, query, serve. Zero pip dependencies anywhere</td></tr>
+    <tr><td><b>Audit and undo</b></td><td>Git</td><td>Every curator change is a reviewable diff</td></tr>
+  </table>
+
+  <h3>Why local was a deliberate choice, not a default</h3>
+  <div class="cols">
+    <div class="panel">
+      <div class="label">What it buys</div>
+      <ul>
+        <li><b>Privacy.</b> Personal notes never leave the machine.</li>
+        <li><b>Zero running cost.</b> Only the hardware I already own.</li>
+        <li><b>A real exercise.</b> Reviewable work out of laptop-sized models.</li>
+        <li><b>No lock-in.</b> No API key, no rate limit, no vendor.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <div class="label">What it costs</div>
+      <p>Local models are weaker than frontier cloud models. This is not hidden. Where that ceiling sits in practice is the academic result, and the project argues it with evidence: the places small models failed, the way narrowing the job fixed them, and the tasks they handle reliably once the work is carved correctly.</p>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">0</div><div class="l">pip dependencies</div></div>
+    <div class="kpi"><div class="v">100%</div><div class="l">local inference</div></div>
+    <div class="kpi"><div class="v">4</div><div class="l">stdlib scripts</div></div>
+  </div>
+
+  <div class="footer"><span>A Second Brain That Maintains Itself</span><span class="pn"></span></div>
+</section>
+
+<!-- ============ 12 · EVIDENCE + REPO ============ -->
+<section class="page">
+  <div class="kicker">Evidence</div>
+  <h2>What was built and verified</h2>
+  <p>All three milestones were built and tested end to end, well ahead of the deadline. Every claim below was run, not just written.</p>
+
+  <table>
+    <tr><th style="width:16%">Milestone</th><th>Test that was actually run</th><th>Result</th></tr>
+    <tr>
+      <td><b>M1 Ingest</b></td>
+      <td>Fed a PDF, a PPTX, and a photo of a whiteboard into the inbox.</td>
+      <td>Six atomic, tagged, linked notes with correct source attribution. The whiteboard's three bullets were transcribed correctly with zero cloud OCR.</td>
+    </tr>
+    <tr>
+      <td><b>M2 Curator</b></td>
+      <td>Planted a duplicate and a factual contradiction, two dates for one event, on purpose.</td>
+      <td>First version missed the contradiction. After splitting the work, the second run merged the duplicate and caught the date conflict, flagging both notes.</td>
+    </tr>
+    <tr>
+      <td><b>M3 Query</b></td>
+      <td>Asked the deadline question, then asked for the capital of France.</td>
+      <td>Correct answer plus the unresolved date conflict surfaced, with the path <code>[[Coding Course Final Deadline]] &rarr; [[Presentation Date July 20]]</code>. The France question was refused, not guessed.</td>
+    </tr>
+  </table>
+
+  <div class="callout good">
+    <div class="cap">The two behaviours that are the whole point</div>
+    A contradiction was surfaced instead of silently resolved. A question outside the vault was refused instead of answered with confidence. Answers with receipts, not answers with confidence.
+  </div>
+
+  <div class="footer"><span>A Second Brain That Maintains Itself</span><span class="pn"></span></div>
+</section>
+
+<!-- ============ GETTING STARTED ============ -->
+<section class="page">
+  <div class="kicker">Getting started</div>
+  <h2>Get it running in five minutes</h2>
+  <p>The whole system is one menu. Two things to install, one command to start. No account, no API key, no cloud bill. If you can install an app and open a terminal, you can run it.</p>
+
+  <ol>
+    <li><b>Install the two prerequisites.</b> Python 3 is already on macOS and Linux. Install <b>Ollama</b>, the free local model runner, from <code>ollama.com</code>. No account, no sign-up.</li>
+    <li><b>Get a model.</b> Run <code>ollama pull qwen2.5-coder:14b</code>, the recommended one. On a machine with little memory, use the lighter <code>qwen2.5:3b</code> instead. This download happens once.</li>
+    <li><b>Start the menu.</b> Run <code>python3 start.py</code>. It checks that Ollama is up, picks your model, and drives everything from here. There is nothing else to configure.</li>
+  </ol>
+
+  <figure>
+    <img src="diagrams/menu.png" alt="The start.py launcher menu: add files, import notes, clean up, ask a question, open the web UI, change model">
+  </figure>
+
+  <div class="cols">
+    <div class="panel">
+      <div class="label">What it costs to run</div>
+      <p class="small">Ollama is free. One model download, about 9 GB for the 14b or 2 GB for the light 3b. It runs on a normal laptop, comfortable with 16 GB of memory. No account, no API key, no running cost. Everything else is the Python standard library, so there is nothing to <code>pip install</code>.</p>
+    </div>
+    <div class="panel">
+      <div class="label">Bring your own notes</div>
+      <p class="small">Menu option 2 imports markdown, text, PDF and images from any folder: an Obsidian vault, an exported Notes folder, even a messy Downloads folder. It copies them in and distills them into the graph, so you start from your own knowledge, not an empty vault.</p>
+    </div>
+  </div>
+
+  <div class="footer"><span>A Second Brain That Maintains Itself</span><span class="pn"></span></div>
+</section>
+
+<!-- ============ 13 · PROMPTS A ============ -->
+<section class="page">
+  <div class="kicker">Rebuild it yourself</div>
+  <h2>The prompts that do the work</h2>
+  <p>This project is small enough to rebuild in an afternoon, and the engine is not the code. It is how each agent's job is narrowed until a small local model can do it reliably. Below are the three prompts, cleaned up and ready to paste. Point them at any local model through <code>Ollama</code> and you get the same behaviour, at zero cost, with nothing leaving your machine.</p>
+
+  <h3>Ingest: any input becomes atomic linked notes</h3>
+  <pre><code>You distill raw input into atomic notes for a personal knowledge vault.
+
+Rules:
+1. One note per distinct idea. Keep each note small and self contained.
+2. Give every note a short, specific, unique title and a body of a
+   few sentences in markdown.
+3. Wikilinks are the point of the vault. In every body, link each
+   concept that deserves its own note with [[wikilink]] syntax. Reuse
+   an existing title when one fits, invent a new [[link]] when a
+   concept deserves its own note later. A body with no [[wikilink]]
+   is almost always wrong.
+4. Add one to three lowercase tags per note.
+
+Return only a JSON array, no prose:
+[{"title": "...", "body": "...", "tags": ["..."]}]</code></pre>
+
+  <h3>Curator: judge content, never bookkeeping</h3>
+  <pre><code>You curate a personal markdown knowledge vault. You receive every note
+as title and body. Do two things.
+
+1. Merges: find notes that state the same idea. Keep the better title
+   and write one merged body that combines the content and keeps every
+   [[wikilink]]. Only true duplicates, never merely related notes.
+2. Conflicts: find pairs of notes whose facts contradict, for example
+   different dates or opposite claims about the same thing. Compare
+   carefully across notes. Never resolve a conflict, only report it.
+
+Return only JSON:
+{"merges": [{"keep":"...","remove":["..."],"merged_body":"..."}],
+ "conflicts": [{"a":"...","b":"...","reason":"..."}]}</code></pre>
+
+  <h3>Query: pick entry notes, then answer from the subgraph</h3>
+  <p>The Query agent uses two short prompts of the same shape. The first is handed the question and every note title, and returns the one to three entry titles most likely to hold the answer. The second is handed only the notes that Python actually walked, and must answer from those alone, present both sides of any contradiction, or set <code>covered: false</code> and say what is missing. A fourth prompt does link hygiene. All four live in the repository, ready to paste.</p>
+
+  <div class="callout">
+    <div class="cap">The one idea that makes all of this work on a laptop</div>
+    The trick is not the prompts, it is what you keep away from the model. Plain Python does everything deterministic: it reads the files, builds the graph from the wikilinks, finds orphans and broken links, and walks two hops out from the entry notes. The model is only ever handed one narrow question at a time. That single division of labour is the whole reason a small local model carries this reliably.
+  </div>
+
+  <div class="footer"><span>A Second Brain That Maintains Itself</span><span class="pn"></span></div>
+</section>
+
+<!-- ============ 15 · STATUS ============ -->
+<section class="page">
+  <div class="kicker">Status</div>
+  <h2>Status, limits, and the outlook</h2>
+
+  <table>
+    <tr><th style="width:62%">Item</th><th>State</th></tr>
+    <tr><td>M1 Ingest, any format in, atomic linked notes out</td><td><span class="tag done">Done</span></td></tr>
+    <tr><td>M2 Curator, scheduled duplicate and contradiction pass</td><td><span class="tag done">Done</span></td></tr>
+    <tr><td>M3 Query and web UI, graph answers with reasoning paths</td><td><span class="tag done">Done</span></td></tr>
+    <tr><td>Run the pipeline on a week of real material for genuine failure cases</td><td><span class="tag open">In progress</span></td></tr>
+    <tr><td>15 minute pitch with a live demo</td><td><span class="tag open">Prepared</span></td></tr>
+    <tr><td>Stretch: spoken answers via a local text-to-speech model</td><td><span class="tag open">Set up separately</span></td></tr>
+  </table>
+
+  <div class="cols">
+    <div>
+      <h3>Honest limits</h3>
+      <ul>
+        <li>Local models are weaker than frontier cloud models. The project measures this rather than hiding it, but it is a real ceiling on how ambitious a single judgment call can be.</li>
+        <li>The graph walk is capped at depth two. Answers that sit further apart are not reached without widening that cap, which trades recall for cost.</li>
+        <li>Planted failure cases prove the mechanism. Genuine, unplanted failures from a week of daily use are the more honest evidence, and collecting them is the current work.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Outlook: where it goes next</h3>
+      <ol>
+        <li><b>Even less setup.</b> A model picker inside the web UI and a packaged app, so there is nothing to run but the app itself.</li>
+        <li><b>One-click import</b> from Obsidian, Notion, and Apple Notes, not just a folder.</li>
+        <li><b>Spoken answers</b> via a local text-to-speech model, the current stretch goal.</li>
+        <li><b>Sharpen from real use.</b> Feed genuine, unplanted failures back into the Curator and Query prompts.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="cap">The vision behind the deadline</div>
+    Accumulate knowledge over years, keep it coherent without constant manual gardening, and pass it on. The elective is the first working slice of a personal system I intend to keep using and growing long after the course is graded. All three milestones are shipped. Ask to see it live, or read the code.
+  </div>
+
+  <div class="footer"><span>A Second Brain That Maintains Itself</span><span class="pn"></span></div>
+</section>
+
+</body>
+</html>

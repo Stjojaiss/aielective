@@ -20,15 +20,44 @@ inbox/  →  Ingest Agent  →  vault/ (markdown notes, wikilink graph)
 | Curator | Merge duplicates, flag contradictions, link orphans | Vault stays clean without me |
 | Query | Walk the graph, not text search | Every answer shows its source path |
 
+## Try it in three steps
+
+No account, no API key, no cloud, no cost. Works on macOS and Linux (and
+Windows with `run.bat`). The vault already ships with notes, so you can ask it
+something the moment it starts.
+
+1. Install [Ollama](https://ollama.com), the free local model runner. No sign-up.
+2. Pull a model (once):
+   ```sh
+   ollama pull qwen2.5-coder:14b        # recommended; use qwen2.5:3b on low memory
+   ```
+3. Start the app:
+   ```sh
+   python3 start.py
+   ```
+   Or just **double-click `run.command`** (macOS) or `run.bat` (Windows).
+
+`start.py` is a friendly menu. It checks that Ollama is running, lets you pick a
+model, and drives everything from there:
+
+- **Ask a question** right away, answered from the notes with a source path.
+- **Add your own notes:** drop any file (markdown, text, PDF, image) into
+  `inbox/` and choose *Add files*, or use *Import* to pull a whole folder in.
+- **Open the web UI** to see the vault as a live graph at `localhost:8765`.
+
+Zero pip dependencies anywhere: the Python standard library only. To read an
+image, pull a local vision model too (`ollama pull llava`); otherwise images are
+skipped with a note.
+
 ## Requirements
 
 - [Ollama](https://ollama.com) running locally (`ollama serve`), with at least one model pulled (default: `qwen2.5-coder:14b`)
-- [OpenCode](https://opencode.ai) for interactive agent sessions
+- [OpenCode](https://opencode.ai) for interactive agent sessions (optional)
 - Python 3 (system Python is enough, no dependencies)
 
-## Usage
+## Usage (individual scripts)
 
-Drop files into `inbox/`, then:
+The launcher wraps these, but you can also run them directly. Drop files into `inbox/`, then:
 
 ```sh
 python3 scripts/ingest.py            # default model

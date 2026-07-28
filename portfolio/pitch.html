@@ -3,240 +3,240 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A Second Brain That Maintains Itself — Pitch</title>
+<title>A Second Brain That Maintains Itself · Pitch</title>
 <style>
+  :root {
+    --bg:      #0b0d13;
+    --bg2:     #12151d;
+    --panel:   #1a1e28;
+    --line:    #262b37;
+    --ink:     #f3f5fa;
+    --soft:    #a2a9bd;
+    --dim:     #6b7285;
+    --accent:  #7b8cff;
+    --accent2: #9aa8ff;
+    --good:    #5fe0a0;
+    --warn:    #ffb072;
+  }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { height: 100%; overflow: hidden; }
   body {
-    font-family: "Avenir Next", Helvetica, Arial, sans-serif;
-    background: #191d27; color: #eceef4;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    background: var(--bg); color: var(--ink);
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
   }
   .deck { height: 100vh; width: 100vw; position: relative; }
   section {
-    position: absolute; inset: 0; padding: 6vh 9vw;
+    position: absolute; inset: 0; padding: 8vh 9vw;
     display: none; flex-direction: column; justify-content: center;
+    background: radial-gradient(1100px 700px at 78% -8%, rgba(123,140,255,0.14), transparent 55%);
   }
   section.active { display: flex; }
+
   .kicker {
-    font-size: 13px; letter-spacing: 3px; text-transform: uppercase;
-    color: #8fa3ff; font-weight: 700; margin-bottom: 18px;
+    font-size: clamp(13px, 1.3vw, 18px); font-weight: 700; letter-spacing: 2.5px;
+    text-transform: uppercase; color: var(--accent2); margin-bottom: 26px;
   }
-  h1 {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 52px; line-height: 1.1; max-width: 900px; margin-bottom: 20px;
+  h1 { font-size: clamp(40px, 6.4vw, 92px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 800; max-width: 17ch; }
+  h2 { font-size: clamp(30px, 4.6vw, 66px); line-height: 1.05; letter-spacing: -0.02em; font-weight: 800; max-width: 18ch; }
+  p.lead { font-size: clamp(19px, 2.2vw, 31px); line-height: 1.45; color: var(--soft); max-width: 30ch; font-weight: 400; margin-top: 26px; }
+  p.lead.wide { max-width: 40ch; }
+  p.lead b { color: var(--ink); font-weight: 600; }
+  .accent { color: var(--accent2); }
+  .good { color: var(--good); }
+
+  .chips { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 40px; }
+  .chip { font-size: clamp(12px, 1.2vw, 16px); font-weight: 600; letter-spacing: 0.5px; color: var(--accent2); border: 1px solid rgba(123,140,255,0.4); border-radius: 100px; padding: 9px 18px; }
+
+  /* big benefit list */
+  ul.big { list-style: none; margin-top: 10px; }
+  ul.big li { font-size: clamp(21px, 2.9vw, 42px); line-height: 1.25; font-weight: 700; padding: 13px 0; letter-spacing: -0.01em; }
+  ul.big li span { display: block; font-size: 0.52em; font-weight: 400; color: var(--soft); margin-top: 5px; letter-spacing: 0; }
+  ul.big li b { color: var(--accent2); }
+
+  /* three-up rows */
+  .rows { margin-top: 12px; }
+  .row { display: flex; gap: 22px; align-items: baseline; padding: 16px 0; border-top: 1px solid var(--line); }
+  .row:first-child { border-top: none; }
+  .row .rn { font-size: clamp(19px, 2vw, 30px); font-weight: 800; color: var(--accent2); min-width: 8.5ch; }
+  .row .rd { font-size: clamp(16px, 1.8vw, 26px); color: var(--soft); }
+  .row .rd b { color: var(--ink); font-weight: 600; }
+
+  /* layout with a visual on the right */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 5vw; align-items: center; height: 100%; }
+  .split .txt { display: flex; flex-direction: column; justify-content: center; }
+  .visual img, .visual video { width: 100%; border-radius: 16px; display: block; }
+  .visual.frame img, .visual.frame video { border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0,0,0,0.55); }
+  .full-visual { margin-top: 30px; }
+  .full-visual img { width: 100%; max-width: 1100px; border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0,0,0,0.5); }
+
+  /* hero graph as faded backdrop */
+  .hero-bg { position: absolute; inset: 0; background-size: cover; background-position: 60% center; opacity: 0.5; -webkit-mask-image: linear-gradient(90deg, transparent 8%, #000 60%); mask-image: linear-gradient(90deg, transparent 8%, #000 60%); }
+  .hero-fg { position: relative; z-index: 1; }
+
+  .cards { display: flex; gap: 24px; margin-top: 14px; }
+  .card { flex: 1; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 30px 26px; }
+  .card .n { font-size: clamp(12px, 1.2vw, 15px); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent2); }
+  .card h3 { font-size: clamp(21px, 2.3vw, 32px); margin: 10px 0 12px; font-weight: 700; }
+  .card p { font-size: clamp(15px, 1.6vw, 22px); color: var(--soft); line-height: 1.4; }
+
+  .quote { font-size: clamp(28px, 4vw, 60px); line-height: 1.15; letter-spacing: -0.02em; font-weight: 800; max-width: 20ch; }
+  .tag { display: inline-block; margin-top: 34px; font-size: clamp(15px, 1.6vw, 22px); color: var(--good); background: rgba(95,224,160,0.1); border: 1px solid rgba(95,224,160,0.3); border-radius: 12px; padding: 14px 24px; }
+
+  /* chrome */
+  .dots { position: absolute; bottom: 42px; left: 50%; transform: translateX(-50%); display: flex; gap: 11px; z-index: 3; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line); transition: all .25s; }
+  .dot.on { background: var(--accent); transform: scale(1.4); }
+  .num { position: absolute; bottom: 40px; right: 48px; font-size: 14px; color: var(--dim); font-variant-numeric: tabular-nums; z-index: 3; }
+  .timer { position: absolute; top: 40px; right: 48px; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--line); opacity: 0; transition: opacity .3s; z-index: 3; }
+  .timer.running { opacity: 1; color: var(--dim); }
+  .timer.over { color: #ff8f7a; opacity: 1; }
+  .hint { position: absolute; bottom: 40px; left: 48px; font-size: 12px; color: #414759; z-index: 3; }
+
+  @media (max-width: 820px) {
+    .split, .cards { grid-template-columns: 1fr; display: block; }
+    .cards { display: flex; flex-direction: column; }
+    .visual { margin-top: 30px; }
   }
-  h2 {
-    font-family: Georgia, serif; font-size: 38px; margin-bottom: 32px;
+
+  /* ---- Print / PDF export: one slide per landscape page ---- */
+  @page { size: A4 landscape; margin: 0; }
+  @media print {
+    html, body { height: auto; overflow: visible; background: var(--bg); }
+    body, section { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .deck { height: auto; width: auto; position: static; }
+    section {
+      position: static !important; inset: auto; display: flex !important;
+      width: 297mm; height: 209mm; padding: 20mm 24mm;
+      page-break-after: always; break-after: page; overflow: hidden;
+    }
+    section:last-child { page-break-after: auto; }
+    h1 { font-size: 54px; } h2 { font-size: 44px; }
+    p.lead { font-size: 22px; } ul.big li { font-size: 30px; }
+    .split { height: auto; align-items: center; gap: 30px; }
+    h2 { font-size: 40px; }
+    .full-visual img { max-height: 92mm; width: auto; }
+    .visual video, .visual img { max-height: 98mm; }
+    .dots, .num, .timer, .hint { display: none !important; }
   }
-  p.lead { font-size: 22px; color: #b9c0d4; max-width: 780px; line-height: 1.5; }
-  .chips { display: flex; gap: 10px; margin-top: 28px; }
-  .chip {
-    font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
-    color: #8fa3ff; border: 1px solid rgba(143,163,255,0.45); border-radius: 99px;
-    padding: 6px 16px;
-  }
-  .pipe { display: flex; align-items: stretch; gap: 0; margin-top: 20px; }
-  .pnode {
-    flex: 1; background: #232837; border: 1px solid #3a4154; border-radius: 12px;
-    padding: 20px 16px; text-align: center;
-  }
-  .pnode.hero { background: #5b7cfa; border-color: #5b7cfa; }
-  .pnode .t { font-weight: 700; font-size: 17px; }
-  .pnode .d { font-size: 13px; color: #9aa1b5; margin-top: 6px; line-height: 1.4; }
-  .pnode.hero .d { color: #e3e8ff; }
-  .parrow { display: flex; align-items: center; padding: 0 12px; color: #5b7cfa; font-size: 22px; }
-  .cards { display: flex; gap: 24px; margin-top: 10px; }
-  .card {
-    flex: 1; background: #232837; border: 1px solid #3a4154; border-radius: 14px;
-    padding: 28px;
-  }
-  .card .n { font-family: Georgia, serif; color: #5b7cfa; font-size: 15px; font-weight: 700; }
-  .card h3 { font-size: 22px; margin: 6px 0 12px; }
-  .card p { font-size: 16px; color: #b9c0d4; line-height: 1.5; }
-  .shot { width: 100%; max-width: 1050px; border-radius: 12px; border: 1px solid #3a4154; margin-top: 14px; }
-  .clip { width: 100%; max-width: 1150px; border-radius: 12px; border: 1px solid #3a4154; }
-  .quote {
-    font-family: Georgia, serif; font-size: 26px; line-height: 1.5; max-width: 850px;
-    border-left: 3px solid #5b7cfa; padding-left: 24px; color: #eceef4;
-  }
-  .badgebox {
-    display: inline-block; margin-top: 24px; font-size: 15px; color: #6fe3a1;
-    background: rgba(111,227,161,0.1); border: 1px solid rgba(111,227,161,0.35);
-    border-radius: 8px; padding: 10px 18px;
-  }
-  .num { position: absolute; bottom: 26px; right: 36px; font-size: 13px; color: #5a6070; letter-spacing: 1px; }
-  .timer {
-    position: absolute; top: 26px; right: 36px; font-size: 13px;
-    font-variant-numeric: tabular-nums; letter-spacing: 1px;
-    color: #3d4354; opacity: 0; transition: opacity .3s;
-  }
-  .timer.running { opacity: 1; color: #5a6070; }
-  .timer.over { color: #e0736b; opacity: 1; }
-  .hint { position: absolute; bottom: 26px; left: 36px; font-size: 12px; color: #4a5064; }
-  ul.plain { list-style: none; }
-  ul.plain li { font-size: 19px; padding: 6px 0 6px 28px; position: relative; color: #d2d6e2; }
-  ul.plain li::before { content: "▸"; position: absolute; left: 0; color: #5b7cfa; }
-  code { font-family: "SF Mono", Menlo, monospace; font-size: 0.9em; color: #8fa3ff; }
 </style>
 </head>
 <body>
 <div class="deck">
 
-  <!-- ===== main flow: 5 minutes ===== -->
-
+  <!-- 1 · TITLE -->
   <section>
-    <div class="kicker">Vibe Coding Elective &middot; Hochschule Darmstadt</div>
-    <h1>A Second Brain That Maintains Itself</h1>
-    <p class="lead">A local agentic layer for a personal knowledge vault. It ingests anything, keeps itself clean, and answers with receipts.</p>
-    <div class="chips"><span class="chip">100% local</span><span class="chip">zero cost</span><span class="chip">private by design</span></div>
-  </section>
-
-  <section>
-    <div class="kicker">Problem</div>
-    <h2>Every note-taking system dies the same death.</h2>
-    <ul class="plain">
-      <li>Duplicates pile up</li>
-      <li>Old notes contradict new ones</li>
-      <li>Orphan notes, never linked</li>
-      <li>No honest answer to "what do I actually know about X?"</li>
-    </ul>
-    <p class="lead" style="margin-top:24px">Tools store knowledge. Nobody curates it.</p>
-  </section>
-
-  <section>
-    <div class="kicker">How it works</div>
-    <h2>Three agents, one loop.</h2>
-    <div class="pipe">
-      <div class="pnode"><div class="t">Any Input</div><div class="d">md, pdf, slides, photos</div></div>
-      <div class="parrow">&#8594;</div>
-      <div class="pnode"><div class="t">Ingest</div><div class="d">atomic, linked notes</div></div>
-      <div class="parrow">&#8594;</div>
-      <div class="pnode hero"><div class="t">Vault</div><div class="d">knowledge graph</div></div>
-      <div class="parrow">&#8594;</div>
-      <div class="pnode"><div class="t">Query</div><div class="d">graph traversal</div></div>
-      <div class="parrow">&#8594;</div>
-      <div class="pnode"><div class="t">Answer + Path</div><div class="d">with receipts</div></div>
+    <div class="hero-bg" style="background-image:url('diagrams/graph-hero.png')"></div>
+    <div class="hero-fg">
+      <div class="kicker">Vibe Coding Elective · Hochschule Darmstadt · Johannes Jaissle</div>
+      <h1>A second brain that maintains itself.</h1>
+      <p class="lead wide">A knowledge vault that sorts itself and answers only with proof. Fully local.</p>
+      <div class="chips"><span class="chip">100% local</span><span class="chip">zero cost</span><span class="chip">private by design</span></div>
     </div>
-    <ul class="plain" style="margin-top:26px">
-      <li><strong>Ingest</strong> &mdash; anything in, one note per idea out, wikilinked and attributed</li>
-      <li><strong>Curator</strong> &mdash; merges duplicates, flags contradictions, reconnects orphans. Never resolves a conflict on its own</li>
-      <li><strong>Query</strong> &mdash; walks two hops of links and answers from that subgraph only. No embeddings, no vector store</li>
+  </section>
+
+  <!-- 2 · MOTIVATION -->
+  <section>
+    <div class="kicker">Motivation</div>
+    <h2>I was drowning in my own notes.</h2>
+    <ul class="big">
+      <li>Duplicates piled up.</li>
+      <li>Old notes contradicted new ones.</li>
+      <li>Orphan notes vanished, nothing linked to them.</li>
+      <li>No honest answer to &ldquo;what do I actually know?&rdquo;</li>
+    </ul>
+    <p class="lead wide"><b>Every tool stores knowledge. None of them curate it.</b></p>
+  </section>
+
+  <!-- 3 · THE IDEA -->
+  <section>
+    <div class="kicker">The idea, and how it solves it</div>
+    <h2>Three agents that curate for me.</h2>
+    <div class="full-visual"><img src="diagrams/arch.png" alt="Architecture: any input to Ingest to Vault to Query, with the Curator looping"></div>
+    <div class="rows" style="margin-top:26px">
+      <div class="row"><div class="rn">Ingest</div><div class="rd">anything in, one idea per note, linked automatically</div></div>
+      <div class="row"><div class="rn">Curator</div><div class="rd">merges duplicates, flags contradictions, never guesses</div></div>
+      <div class="row"><div class="rn">Query</div><div class="rd">answers by walking the graph, and shows the path</div></div>
+    </div>
+  </section>
+
+  <!-- 4 · THE WORTH -->
+  <section>
+    <div class="split">
+      <div class="txt">
+        <div class="kicker">What it is worth</div>
+        <h2>Drop in anything. It sorts itself.</h2>
+        <p class="lead">A PDF, a screenshot, even a photo of a whiteboard. Out come small, linked notes, filed into what I already know. Then I can ask, and get an answer with a source, in seconds.</p>
+      </div>
+      <div class="visual frame">
+        <video src="demo/second-brain-demo.mp4" muted loop playsinline poster="demo-shots/1-deadline-conflict.png"></video>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · NOT A CHATBOT -->
+  <section>
+    <div class="kicker">Why you can trust it</div>
+    <h2>Not another chatbot.</h2>
+    <ul class="big">
+      <li>It answers with <b>receipts.</b><span>Every answer shows the exact notes it used, so you can check it, not just believe it.</span></li>
+      <li>It <b>refuses to guess.</b><span>If it is not in your vault, it says so, instead of inventing something that sounds right.</span></li>
+      <li>It <b>surfaces contradictions.</b><span>When two notes disagree, it tells you, rather than quietly picking a side.</span></li>
     </ul>
   </section>
 
+  <!-- 6 · FOR WHOM -->
   <section>
-    <div class="kicker">Demo</div>
-    <h2 style="margin-bottom:14px">Watch it walk the graph.</h2>
-    <img class="clip" src="demo/second-brain-demo.gif" alt="Recorded demo: the vault as a graph, lighting up the notes each answer walked">
-    <p class="lead" style="margin-top:14px;font-size:19px">Every answer dims the vault and lights up only the notes it actually walked.</p>
-  </section>
-
-  <section>
-    <div class="kicker">What building it taught me</div>
-    <h2>Small models need narrow jobs.</h2>
-    <p class="quote">Every time one model call had to judge content AND track graph structure at once, it silently failed at one of them. Splitting deterministic work (Python) from judgment (model) fixed both, every time.</p>
-    <div class="badgebox">The first Curator missed a planted date conflict. After the split, the same model caught it immediately.</div>
-  </section>
-
-  <section>
-    <div class="kicker">Stack</div>
-    <h2>Why local.</h2>
+    <div class="kicker">Who it is for</div>
+    <h2>Anyone whose knowledge outgrows their memory.</h2>
     <div class="cards">
-      <div class="card"><div class="n">RUNTIME</div><h3>OpenCode</h3><p>Agent orchestration, custom Curator and Query agents.</p></div>
-      <div class="card"><div class="n">INFERENCE</div><h3>Ollama</h3><p>qwen2.5-coder:14b for text, gemma4:26b for vision. Nothing leaves the machine.</p></div>
-      <div class="card"><div class="n">EVERYTHING ELSE</div><h3>Python stdlib</h3><p>Zero pip dependencies, anywhere in the project.</p></div>
+      <div class="card"><div class="n">Students &amp; researchers</div><h3>Years of notes</h3><p>Answered from what you actually wrote, with the source.</p></div>
+      <div class="card"><div class="n">Writers &amp; consultants</div><h3>A trusted body of work</h3><p>Kept coherent, ready to reuse and share.</p></div>
+      <div class="card"><div class="n">Privacy-bound work</div><h3>Nothing to the cloud</h3><p>Law, medicine, therapy. It all runs on your machine.</p></div>
     </div>
-    <p class="lead" style="margin-top:28px">Token economics, privacy, and small-model skill &mdash; deliberately, not as a fallback.</p>
+    <p class="lead wide" style="margin-top:36px">The value: <b>trustworthy answers from your own knowledge, that keep themselves clean.</b></p>
   </section>
 
+  <!-- 7 · FUTURE + CLOSE -->
   <section>
-    <div class="kicker">Thank you</div>
-    <h2>Questions?</h2>
-    <p class="lead">Repository, decision log, and full journal available for review.</p>
-  </section>
-
-  <!-- ===== backup: only if a question needs it ===== -->
-
-  <section class="appendix">
-    <div class="kicker">Backup &middot; Agent 1 &middot; Ingest</div>
-    <h2>Drop anything in. Get atomic notes out.</h2>
-    <div class="cards">
-      <div class="card"><div class="n">IN</div><h3>Any format</h3><p>Markdown, text, PDF, PowerPoint, Word, HTML &mdash; and photos, transcribed by a local vision model.</p></div>
-      <div class="card"><div class="n">OUT</div><h3>One note per idea</h3><p>Small, self-contained, tagged, wikilinked to notes that already exist. Source attribution on every note.</p></div>
-      <div class="card"><div class="n">COST</div><h3>Zero formatting</h3><p>The file moves to processed/. I never touch the markdown by hand.</p></div>
+    <div class="kicker">Where it goes next</div>
+    <h2>From a project to a tool I keep using.</h2>
+    <div class="rows">
+      <div class="row"><div class="rn good">Next</div><div class="rd">a model picker in the UI and a packaged app, so there is nothing to run but the app</div></div>
+      <div class="row"><div class="rn good">Next</div><div class="rd">one-click import from Obsidian, Notion, and Apple Notes</div></div>
+      <div class="row"><div class="rn good">Next</div><div class="rd">spoken answers, and the vault turned into shareable guides</div></div>
     </div>
-  </section>
-
-  <section class="appendix">
-    <div class="kicker">Backup &middot; Agent 2 &middot; Curator</div>
-    <h2>The vault cleans itself. I stay the judge.</h2>
-    <ul class="plain">
-      <li><strong>Merges</strong> &mdash; notes stating the same idea collapse into the better one, links rewired</li>
-      <li><strong>Contradictions</strong> &mdash; flagged in both notes and listed in <code>_conflicts.md</code>, never resolved automatically</li>
-      <li><strong>Link hygiene</strong> &mdash; broken wikilinks retargeted, orphan notes reconnected</li>
-    </ul>
-    <p class="lead" style="margin-top:24px">The graph analysis is plain Python. The model only makes judgment calls. The vault is in git, so every curator run is reviewable with <code>git diff</code> and undoable.</p>
-  </section>
-
-  <section class="appendix">
-    <div class="kicker">Backup &middot; Agent 3 &middot; Query</div>
-    <h2>It walks the graph, not the text.</h2>
-    <ul class="plain">
-      <li>Pick 1&ndash;3 entry notes for the question</li>
-      <li>Walk two hops of wikilinks around them, in Python</li>
-      <li>Answer from that subgraph only &mdash; nothing else is in the prompt</li>
-      <li>Print the traversal path, or refuse if the vault does not cover it</li>
-    </ul>
-    <p class="lead" style="margin-top:24px">No embeddings, no vector store. The links I already write are the retrieval index.</p>
-  </section>
-
-  <section class="appendix">
-    <div class="kicker">Backup &middot; Why this is not RAG</div>
-    <h2>RAG solves reading. This solves knowing.</h2>
-    <p class="quote">Consolidation, conflict resolution, forgetting &mdash; memory hygiene, an open research problem, tested on a vault I use daily.</p>
-  </section>
-
-  <section class="appendix">
-    <div class="kicker">Backup &middot; Contradiction</div>
-    <h2>"When is the deadline, and what happens that day?"</h2>
-    <img class="shot" src="demo-shots/1-deadline-conflict.png">
-    <p class="lead" style="margin-top:16px">A planted contradiction surfaced instead of silently resolved &mdash; with the exact traversal path.</p>
-  </section>
-
-  <section class="appendix">
-    <div class="kicker">Backup &middot; Multi-hop</div>
-    <h2>"Why does the project use local models?"</h2>
-    <img class="shot" src="demo-shots/2-local-models-why.png">
-    <p class="lead" style="margin-top:16px">Answer traced across two linked notes, not one lucky chunk match.</p>
-  </section>
-
-  <section class="appendix">
-    <div class="kicker">Backup &middot; Refusal</div>
-    <h2>"What is the capital of France?"</h2>
-    <img class="shot" src="demo-shots/3-refused-out-of-scope.png">
-    <p class="lead" style="margin-top:16px">Refused, not guessed. The vault is the only source of truth.</p>
+    <p class="lead wide" style="margin-top:40px"><b>Thank you.</b> Local, private, yours. Ask me anything, or watch it live.</p>
   </section>
 
 </div>
+
+<div class="dots" id="dots"></div>
 <div class="num"></div>
 <div class="timer" id="timer">5:00</div>
-<div class="hint">&larr; &rarr; navigate &middot; T starts the 5 min timer</div>
+<div class="hint">&larr; &rarr; navigate · T for timer</div>
+
 <script>
-  const sections = document.querySelectorAll("section");
-  const MAIN = document.querySelectorAll("section:not(.appendix)").length;
+  const sections = [...document.querySelectorAll("section")];
+  const N = sections.length;
   let i = 0;
   const numEl = document.querySelector(".num");
+  const dotsEl = document.getElementById("dots");
+  for (let d = 0; d < N; d++) { const s = document.createElement("div"); s.className = "dot"; dotsEl.appendChild(s); }
+  const dots = [...dotsEl.children];
+
   function show(n) {
     sections.forEach(s => s.classList.remove("active"));
-    i = Math.max(0, Math.min(n, sections.length - 1));
-    sections[i].classList.add("active");
-    numEl.textContent = sections[i].classList.contains("appendix")
-      ? "backup" : (i + 1) + " / " + MAIN;
-    // restart the demo GIF from frame 0 every time its slide opens
-    const clip = sections[i].querySelector("img.clip");
-    if (clip) clip.src = clip.src.split("?")[0] + "?t=" + performance.now();
+    sections.forEach(s => { const v = s.querySelector("video"); if (v) v.pause(); });
+    i = Math.max(0, Math.min(n, N - 1));
+    const sec = sections[i];
+    sec.classList.add("active");
+    numEl.textContent = (i + 1) + " / " + N;
+    dots.forEach((d, k) => d.classList.toggle("on", k === i));
+    const v = sec.querySelector("video");
+    if (v) { v.currentTime = 0; v.play().catch(() => {}); }
   }
-  // 5 minute countdown, started with T so it never runs during setup
+
   const timerEl = document.getElementById("timer");
   let left = 300, tick = null;
   function paint() {
@@ -246,17 +246,16 @@
   }
   function toggleTimer() {
     if (tick) { clearInterval(tick); tick = null; timerEl.classList.remove("running", "over"); left = 300; paint(); return; }
-    timerEl.classList.add("running");
-    paint();
+    timerEl.classList.add("running"); paint();
     tick = setInterval(() => { left -= 1; paint(); }, 1000);
   }
 
   document.addEventListener("keydown", e => {
-    if (["ArrowRight", " ", "PageDown"].includes(e.key)) show(i + 1);
-    if (["ArrowLeft", "PageUp"].includes(e.key)) show(i - 1);
+    if (["ArrowRight", " ", "PageDown"].includes(e.key)) { show(i + 1); e.preventDefault(); }
+    if (["ArrowLeft", "PageUp"].includes(e.key)) { show(i - 1); e.preventDefault(); }
     if (e.key === "t" || e.key === "T") toggleTimer();
   });
-  document.addEventListener("click", () => show(i + 1));
+  document.addEventListener("click", e => { if (!e.target.closest("video")) show(i + 1); });
   show(0);
 </script>
 </body>

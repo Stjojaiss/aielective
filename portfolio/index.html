@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Second Brain That Maintains Itself · Project Showcase</title>
+<style>
+  :root {
+    --bg: #14171f;
+    --bg2: #191d27;
+    --panel: #212635;
+    --line: #333a4d;
+    --ink: #eceef4;
+    --soft: #aab1c6;
+    --dim: #7b8399;
+    --accent: #5b7cfa;
+    --accent2: #8fa3ff;
+    --good: #6fe3a1;
+    --warn: #e0a06b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .serif { font-family: Georgia, "Times New Roman", serif; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+  section { padding: 82px 0; border-bottom: 1px solid var(--line); }
+  .kicker { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent2); font-weight: 700; margin-bottom: 18px; }
+  h1 { font-family: Georgia, serif; font-size: clamp(38px, 6vw, 64px); line-height: 1.05; letter-spacing: -1px; margin-bottom: 22px; }
+  h2 { font-family: Georgia, serif; font-size: clamp(26px, 4vw, 40px); line-height: 1.12; margin-bottom: 18px; letter-spacing: -0.5px; }
+  h3 { font-size: 19px; margin-bottom: 8px; }
+  p { color: var(--soft); font-size: 17px; margin-bottom: 14px; max-width: 760px; }
+  p.big { font-size: 21px; color: var(--ink); }
+  b, strong { color: var(--ink); }
+  a { color: var(--accent2); }
+
+  /* HERO */
+  .hero { background: radial-gradient(1200px 600px at 70% -10%, rgba(91,124,250,0.22), transparent 60%), var(--bg2); padding: 108px 0 92px; }
+  .chips { display: flex; gap: 10px; flex-wrap: wrap; margin: 26px 0 34px; }
+  .chip { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent2); border: 1px solid rgba(143,163,255,0.4); border-radius: 99px; padding: 7px 16px; }
+  .btns { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; }
+  .btn { display: inline-flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 700; text-decoration: none; padding: 14px 22px; border-radius: 12px; transition: transform .12s, background .2s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn.primary:hover { background: #6d8bff; }
+  .btn.ghost { background: var(--panel); color: var(--ink); border: 1px solid var(--line); }
+  .btn.ghost:hover { border-color: var(--accent); }
+  .meta { margin-top: 34px; color: var(--dim); font-size: 14px; }
+  .meta b { color: var(--soft); font-weight: 600; }
+
+  /* FLOW */
+  .flow { display: flex; align-items: stretch; gap: 0; margin: 26px 0; flex-wrap: wrap; }
+  .fnode { flex: 1; min-width: 150px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px 16px; text-align: center; }
+  .fnode.hero2 { background: var(--accent); border-color: var(--accent); }
+  .fnode .ft { font-weight: 700; font-size: 16px; }
+  .fnode .fd { font-size: 13px; color: var(--dim); margin-top: 6px; line-height: 1.4; }
+  .fnode.hero2 .fd { color: #dfe4ff; }
+  .farrow { display: flex; align-items: center; padding: 0 10px; color: var(--accent); font-size: 24px; }
+
+  table { border-collapse: collapse; width: 100%; margin: 22px 0; }
+  th, td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 15px; }
+  th { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--dim); }
+  td { color: var(--soft); }
+  td b { color: var(--ink); }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 22px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 26px; }
+  .card ul { list-style: none; margin: 6px 0 0; }
+  .card li { color: var(--soft); font-size: 15px; padding: 5px 0 5px 22px; position: relative; }
+  .card li::before { content: "▸"; position: absolute; left: 0; color: var(--accent); }
+
+  /* VIDEO */
+  .video-wrap { margin: 8px 0 0; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #000; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+  video { width: 100%; display: block; }
+
+  /* SHOTS */
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 26px; }
+  .shot { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .shot img { width: 100%; display: block; border-bottom: 1px solid var(--line); background: #0f1420; }
+  .shot .cap { padding: 18px 20px; }
+  .shot .cap .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent2); margin-bottom: 6px; }
+  .shot .cap p { font-size: 14px; margin: 0; color: var(--soft); }
+  .shot .cap p b { color: var(--ink); }
+
+  .callout { border-left: 3px solid var(--accent); background: rgba(91,124,250,0.09); padding: 20px 24px; border-radius: 0 12px 12px 0; margin: 24px 0; }
+  .callout.good { border-color: var(--good); background: rgba(111,227,161,0.08); }
+  .callout.warn { border-color: var(--warn); background: rgba(224,160,107,0.08); }
+  .callout .cap { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 700; color: var(--accent2); margin-bottom: 6px; }
+  .callout.good .cap { color: var(--good); }
+  .callout.warn .cap { color: var(--warn); }
+  .callout p { margin: 0; color: var(--ink); }
+
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 26px; }
+  .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px; text-align: center; }
+  .kpi .v { font-size: 40px; font-weight: 800; color: var(--accent2); font-family: Georgia, serif; line-height: 1; }
+  .kpi .l { font-size: 12px; letter-spacing: 0.5px; color: var(--dim); margin-top: 10px; text-transform: uppercase; }
+
+  code { font-family: "SF Mono", Menlo, monospace; font-size: 0.9em; color: var(--accent2); background: rgba(143,163,255,0.12); padding: 2px 7px; border-radius: 5px; }
+  pre { background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; overflow-x: auto; margin: 18px 0; }
+  pre code { background: none; padding: 0; color: var(--soft); font-size: 13px; line-height: 1.7; }
+
+  footer { padding: 60px 0 80px; text-align: center; }
+  footer p { margin: 0 auto; }
+
+  @media (max-width: 760px) {
+    .cols, .shots, .kpis { grid-template-columns: 1fr; }
+    .farrow { transform: rotate(90deg); padding: 6px 0; width: 100%; justify-content: center; }
+    .flow { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Vibe Coding Elective &middot; Hochschule Darmstadt &middot; Johannes Jaissle</div>
+    <h1>A Second Brain<br>That Maintains Itself</h1>
+    <p class="big">A local agentic curation layer for a personal knowledge vault. It ingests anything, keeps itself clean, and answers with receipts. Everything runs on my own hardware. No cloud, no cost, no data leaves the machine.</p>
+    <div class="chips">
+      <span class="chip">100% Local</span>
+      <span class="chip">Zero Cost</span>
+      <span class="chip">Private by design</span>
+      <span class="chip">Zero pip dependencies</span>
+    </div>
+    <div class="btns">
+      <a class="btn primary" href="#demo">&#9654;&nbsp; Watch the demo</a>
+      <a class="btn ghost" href="pitch.html" target="_blank">Open the pitch deck</a>
+      <a class="btn ghost" href="documentation.pdf" target="_blank">Read the documentation</a>
+      <a class="btn ghost" href="https://github.com/zebraaigency-ux/aielective" target="_blank">View the code</a>
+    </div>
+    <div class="meta"><b>Submission:</b> product, portfolio, and pitch &nbsp;&middot;&nbsp; <b>Contact:</b> johannes.jaissle@stud.h-da.de</div>
+  </div>
+</header>
+
+<!-- PROBLEM -->
+<section>
+  <div class="wrap">
+    <div class="kicker">The problem</div>
+    <h2>Every note-taking system dies the same death</h2>
+    <p>I run an Obsidian vault as my personal knowledge base, and I keep hitting the wall every note-taking tool hits. The problem is not storage and it is not search. The problem is that nobody curates the knowledge.</p>
+    <div class="cols">
+      <div class="card">
+        <h3>What goes wrong</h3>
+        <ul>
+          <li>Duplicates pile up, the same idea in three notes</li>
+          <li>Old notes contradict new ones, both look confident</li>
+          <li>Orphan notes go invisible, nothing links to them</li>
+          <li>No honest answer to "what do I actually know about X?"</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Why search does not fix it</h3>
+        <p style="font-size:15px">Search finds text. It cannot tell you that two notes disagree, it cannot merge a duplicate, and it cannot decide that an old fact was superseded. Those are acts of curation, not retrieval. A tool that only stores and searches always drifts toward mess.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IDEA -->
+<section>
+  <div class="wrap">
+    <div class="kicker">The idea</div>
+    <h2>Three agents, one loop</h2>
+    <p>An agentic librarian sits on top of the vault. Feed it anything. Three agents share the work, each with exactly one job, all running on local models through OpenCode and Ollama.</p>
+    <div class="flow">
+      <div class="fnode"><div class="ft">Any input</div><div class="fd">md, PDF, slides, images, transcripts</div></div>
+      <div class="farrow">&rarr;</div>
+      <div class="fnode hero2"><div class="ft">Ingest</div><div class="fd">distills atomic linked notes</div></div>
+      <div class="farrow">&rarr;</div>
+      <div class="fnode"><div class="ft">Vault</div><div class="fd">markdown, wikilink graph</div></div>
+      <div class="farrow">&rarr;</div>
+      <div class="fnode"><div class="ft">Query</div><div class="fd">walks the graph, answers with a path</div></div>
+    </div>
+    <table>
+      <tr><th>Agent</th><th>Job</th><th>Success looks like</th></tr>
+      <tr><td><b>Ingest</b></td><td>Any format in, atomic linked notes out</td><td>Zero manual formatting</td></tr>
+      <tr><td><b>Curator</b></td><td>Merge duplicates, flag contradictions, link orphans</td><td>Vault stays clean without me</td></tr>
+      <tr><td><b>Query</b></td><td>Answer by walking the graph, not by text search</td><td>Every answer shows its source path</td></tr>
+    </table>
+    <div class="callout warn">
+      <div class="cap">More than a RAG demo</div>
+      <p>RAG solves <i>reading</i>: embed, search, paste, generate. This targets <i>knowing</i>: consolidation, conflict resolution, forgetting. Agent research calls it memory hygiene, an open problem, tested on a vault I use every day.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHO IT IS FOR -->
+<section>
+  <div class="wrap">
+    <div class="kicker">Who it is for</div>
+    <h2>Anyone whose knowledge outgrows their memory</h2>
+    <p>This is not a toy for one course. It is useful to anyone who builds up more knowledge than they can hold in their head, and needs to trust what comes back out.</p>
+    <div class="cols">
+      <div class="card">
+        <h3>Students and researchers</h3>
+        <p style="font-size:15px">Years of lecture notes, papers, and ideas that pile up faster than they can be reread. The vault answers from what you actually wrote, and shows the source.</p>
+      </div>
+      <div class="card">
+        <h3>Writers, consultants, solo creators</h3>
+        <p style="font-size:15px">A body of knowledge built over years is only an asset if you can trust it and reuse it. This keeps it coherent and turns it into shareable material later.</p>
+      </div>
+      <div class="card">
+        <h3>Privacy-bound work</h3>
+        <p style="font-size:15px">Law, medicine, therapy, and anywhere notes can never be sent to a cloud service. Everything here runs local, so the data never leaves the machine.</p>
+      </div>
+      <div class="card">
+        <h3>And a research point</h3>
+        <p style="font-size:15px">It is an honest testbed for how far small local models can carry memory hygiene once each job is narrowed. That answer is useful well beyond one vault.</p>
+      </div>
+    </div>
+    <div class="callout good">
+      <div class="cap">The value in one line</div>
+      <p>Trustworthy answers from your own knowledge, with proof, that keep themselves clean and never leave your machine.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO VIDEO -->
+<section id="demo" style="background: var(--bg2);">
+  <div class="wrap">
+    <div class="kicker">The demo</div>
+    <h2>Thirty seconds of the real thing</h2>
+    <p>Recorded from the running local web UI. Ask a question, and every note the agent walked lights up green while the rest dims. The picture is built from the same graph the agent traverses, so it can never show a path the answer did not take.</p>
+    <div class="video-wrap">
+      <video controls autoplay muted loop playsinline poster="demo-shots/1-deadline-conflict.png">
+        <source src="demo/second-brain-demo.mp4" type="video/mp4">
+        Your browser cannot play the video. <a href="demo/second-brain-demo.mp4">Download it here.</a>
+      </video>
+    </div>
+  </div>
+</section>
+
+<!-- SCREENSHOTS -->
+<section>
+  <div class="wrap">
+    <div class="kicker">Walkthrough</div>
+    <h2>Four frames, the whole thesis</h2>
+    <p>A clean graph, a surfaced contradiction, a multi-hop answer with a visible path, and an honest refusal. Together they show a system that answers with receipts and knows the edge of what it knows.</p>
+    <div class="shots">
+      <div class="shot">
+        <img src="demo-shots/0-graph.png" alt="The vault as a graph">
+        <div class="cap"><span class="tag">01 &middot; The vault</span><p><b>Starting point.</b> The vault as a knowledge graph. Each node is an atomic note, each edge a wikilink the Ingest Agent wrote.</p></div>
+      </div>
+      <div class="shot">
+        <img src="demo-shots/1-deadline-conflict.png" alt="Contradiction surfaced">
+        <div class="cap"><span class="tag">02 &middot; Contradiction</span><p><b>Surfaced, not hidden.</b> Asked for the deadline, the agent reports that two notes disagree (July 27 vs July 20) instead of picking a side, and shows the path it walked.</p></div>
+      </div>
+      <div class="shot">
+        <img src="demo-shots/2-local-models-why.png" alt="Multi-hop answer">
+        <div class="cap"><span class="tag">03 &middot; Multi-hop</span><p><b>An answer with receipts.</b> Two hops across linked notes, answered from that subgraph only, with the path printed underneath as proof of where the reasoning stood.</p></div>
+      </div>
+      <div class="shot">
+        <img src="demo-shots/3-refused-out-of-scope.png" alt="Honest refusal">
+        <div class="cap"><span class="tag">04 &middot; Refusal</span><p><b>A guess declined.</b> Asked for the capital of France, the system answers "not covered by vault". The model knows it, but it is not in the vault, so the honest answer is to decline.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LESSON -->
+<section style="background: var(--bg2);">
+  <div class="wrap">
+    <div class="kicker">The central lesson</div>
+    <h2>Small models need narrow jobs</h2>
+    <p>The most important thing the project taught me, and not an abstract principle. It is a debugging habit that fixed real failures.</p>
+    <div class="cols">
+      <div class="card" style="border-color: rgba(224,160,107,0.4)">
+        <h3 style="color: var(--warn)">The failure</h3>
+        <p style="font-size:15px">Every model call asked to do two things at once silently failed at one. The Curator judged content and tracked graph structure in one prompt and missed a planted contradiction.</p>
+      </div>
+      <div class="card" style="border-color: rgba(111,227,161,0.4)">
+        <h3 style="color: var(--good)">The fix</h3>
+        <p style="font-size:15px">Move the mechanical work into plain Python (graph traversal, link and orphan detection), leave the model one narrow judgment call. The second run merged the duplicate and caught the date conflict.</p>
+      </div>
+    </div>
+    <table>
+      <tr><th>Give the model</th><th>Give the code</th></tr>
+      <tr><td>Is this a duplicate of that?</td><td>Which notes have no incoming links?</td></tr>
+      <tr><td>Do these two notes contradict?</td><td>Which wikilinks point nowhere?</td></tr>
+      <tr><td>Which entry note fits this question?</td><td>Walk the graph, depth two, from there.</td></tr>
+    </table>
+    <div class="callout">
+      <div class="cap">Why this is the graded skill</div>
+      <p>The course brief names token efficiency, local versus cloud weighing, and knowing what small models can do as valuable. This lesson is the practical shape of exactly that, argued from failures I ran and fixed rather than asserted as theory.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STACK -->
+<section>
+  <div class="wrap">
+    <div class="kicker">Stack</div>
+    <h2>Why local, on purpose</h2>
+    <table>
+      <tr><th>Layer</th><th>Choice</th><th>Role</th></tr>
+      <tr><td><b>Agent runtime</b></td><td>OpenCode</td><td>Interactive agents in <code>.opencode/agent/</code></td></tr>
+      <tr><td><b>Inference</b></td><td>Ollama</td><td><code>qwen2.5-coder:14b</code> for text, a local vision model for images, all local</td></tr>
+      <tr><td><b>Data layer</b></td><td>Obsidian vault</td><td>Markdown notes, the graph is the wikilinks</td></tr>
+      <tr><td><b>Pipelines</b></td><td>Python stdlib</td><td>Ingest, curate, query, serve. Zero pip dependencies</td></tr>
+      <tr><td><b>Audit and undo</b></td><td>Git</td><td>Every curator change is a reviewable diff</td></tr>
+    </table>
+    <p>A deliberate choice, not a default: privacy, zero running cost, and the exercise of getting reviewable work out of models that fit on a laptop. The trade-off is not hidden. Local models are weaker than frontier cloud models, and measuring where that ceiling sits is the academic result.</p>
+    <div class="kpis">
+      <div class="kpi"><div class="v">0</div><div class="l">pip dependencies</div></div>
+      <div class="kpi"><div class="v">100%</div><div class="l">local inference</div></div>
+      <div class="kpi"><div class="v">3</div><div class="l">agents, one job each</div></div>
+      <div class="kpi"><div class="v">3/3</div><div class="l">milestones shipped</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- RUN -->
+<section style="background: var(--bg2);">
+  <div class="wrap">
+    <div class="kicker">Run it yourself</div>
+    <h2>One command, no install</h2>
+    <p>Install Ollama (free, no account), pull a model, then start the menu. It checks everything, picks your model, imports your notes, and runs the rest. No API key, no cloud bill.</p>
+    <pre><code>ollama pull qwen2.5-coder:14b    # the recommended local model, once
+python3 start.py                 # the whole system, one friendly menu</code></pre>
+    <p>Everything is in the repository: the launcher, the four Python scripts, the OpenCode agents, the vault, the full decision log, and this documentation. Zero pip dependencies anywhere. <a href="https://github.com/zebraaigency-ux/aielective" target="_blank">github.com/zebraaigency-ux/aielective</a></p>
+    <div class="btns" style="margin-top: 24px">
+      <a class="btn primary" href="documentation.pdf" target="_blank">Read the documentation</a>
+      <a class="btn ghost" href="pitch.html" target="_blank">Open the pitch deck</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="serif" style="font-size: 24px; color: var(--ink); max-width: 640px;">Accumulate knowledge over years, keep it coherent without constant manual gardening, and pass it on.</p>
+    <p style="margin-top: 18px;"><b>Johannes Jaissle</b> &middot; johannes.jaissle@stud.h-da.de &middot; Hochschule Darmstadt</p>
+  </div>
+</footer>
+
+</body>
+</html>

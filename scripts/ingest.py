@@ -19,6 +19,7 @@ import re
 import shutil
 import subprocess
 import sys
+import urllib.error
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -30,7 +31,7 @@ PROCESSED = REPO / "processed"
 
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
 MODEL = os.environ.get("OLLAMA_MODEL", "qwen2.5-coder:14b")
-VISION_MODEL = os.environ.get("OLLAMA_VISION_MODEL", "gemma4:26b")
+VISION_MODEL = os.environ.get("OLLAMA_VISION_MODEL", "llava")
 
 IMAGE_SUFFIXES = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".heic")
 
@@ -67,6 +68,16 @@ def ollama_chat(model: str, messages: list[dict]) -> str:
     )
     with urllib.request.urlopen(req, timeout=900) as resp:
         return json.load(resp)["message"]["content"]
+
+
+def model_available(name: str) -> bool:
+    """True if the given model is installed in Ollama."""
+    try:
+        with urllib.request.urlopen(f"{OLLAMA_URL}/api/tags", timeout=5) as r:
+            names = [m["name"] for m in json.load(r).get("models", [])]
+        return name in names or any(n.split(":")[0] == name.split(":")[0] for n in names)
+    except (urllib.error.URLError, OSError, ValueError):
+        return False
 
 
 def extract_pptx(path: Path) -> str:
@@ -119,6 +130,11 @@ def extract_text(path: Path) -> str | None:
     if suffix == ".pptx":
         return extract_pptx(path)
     if suffix in IMAGE_SUFFIXES:
+        if not model_available(VISION_MODEL):
+            print(f"  skip {path.name}: needs a local vision model. "
+                  f"Pull one, e.g.  ollama pull llava  "
+                  f"then set OLLAMA_VISION_MODEL=llava")
+            return None
         print(f"  vision: {VISION_MODEL}")
         return extract_image(path)
     print(f"  skip {path.name}: format {suffix or '(none)'} not supported yet")
