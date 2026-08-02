@@ -25,7 +25,7 @@ starts.
 **1. Get the project.**
 
 [**Download it as a ZIP**](https://github.com/zebraaigency-ux/aielective/archive/refs/heads/main.zip)
-and unzip it, or clone it:
+and unzip it, which gives you a folder called `aielective-main`. Or clone it:
 
 ```sh
 git clone https://github.com/zebraaigency-ux/aielective.git
@@ -49,6 +49,11 @@ Or just **double-click `run.command`** on macOS, or `run.bat` on Windows.
 
 That is everything. Python 3 is already on macOS and Linux, and there is nothing to
 `pip install` because the project uses only the standard library.
+
+**What to expect on the first question.** The model runs on your own machine, so an
+answer takes roughly 30 seconds on the 14B model and about 5 on the 3B one. Each step
+prints as it happens, so you can watch it route the question and walk the graph rather
+than stare at an empty terminal.
 
 ### What you get
 

@@ -99,12 +99,20 @@ def walk(graph: dict[str, set[str]], entries: list[str]) -> dict[str, list[str]]
     return paths
 
 
+def step(message: str) -> None:
+    """One line of progress on stderr, so a slow local model never looks stuck."""
+    print(f"  \033[2m{message}\033[0m", file=sys.stderr, flush=True)
+
+
 def ask(question: str) -> dict:
     notes = load_notes()
     if not notes:
         return {"answer": "The vault is empty.", "paths": [], "covered": False}
     graph = build_graph(notes)
 
+    # Progress goes to stderr so stdout stays a clean, pipeable answer.
+    # A local model takes a while; silence reads as a hang.
+    step(f"routing the question over {len(notes)} notes...")
     routing = ollama(ENTRY_PROMPT, json.dumps(
         {"question": question, "titles": sorted(notes)}))
     entries = [e for e in routing.get("entries", []) if e in notes] \
@@ -113,6 +121,8 @@ def ask(question: str) -> dict:
     paths = walk(graph, entries)
     subgraph = {t: body_of(notes[t])[:1500] for t in paths}
 
+    step(f"walking the graph from {', '.join(entries)} "
+         f"({len(subgraph)} notes reached), answering...")
     result = ollama(ANSWER_PROMPT, json.dumps(
         {"question": question,
          "notes": [{"title": t, "body": b} for t, b in subgraph.items()]}))

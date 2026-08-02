@@ -37,6 +37,9 @@ than assuming it does.
 | Double click entry | `run.command` / `run.sh` / `run.bat` | Present and executable, each wrapping `python3 start.py` from the script's own directory |
 | Repository state | `git status`, `git log` | Clean tree, local branch in sync with the remote |
 | Placeholder sweep | Grep for TODO, TBD, placeholder, lorem across docs and source | No hits other than an HTML input placeholder attribute, which is intentional |
+| The reviewer's actual path | Downloaded the ZIP from GitHub, unzipped it, ran it from there | 4.5 MB, unpacks clean, no stray `.DS_Store` or `__pycache__`. `run.command` keeps its executable bit through the ZIP, so double-clicking works |
+| Query from the downloaded ZIP | `python3 scripts/query.py "What is the Ingest agent?"` | Correct answer with a five step traversal path |
+| Ollama missing | Ran the launcher with Ollama unreachable | A readable three step instruction in red, no stack trace |
 
 The web UI answer, verbatim, as one example of the output shape:
 
