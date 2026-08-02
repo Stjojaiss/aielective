@@ -61,4 +61,4 @@ reasoning, and that someone is me in a year, who will not remember any of it.
 
 ---
 
-← [07 · What was verified](07-verification.md)  ·  [All documents](README.md)  ·  [Run the project](../README.md)
+← [07 · What was verified](07-verification.md)  ·  [All documents](README.md)  ·  [09 · How this was built, with AI](09-how-this-was-built.md) →  ·  [Run the project](../README.md)

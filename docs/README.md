@@ -18,11 +18,13 @@ just want to run it.
 | 06 | [The prompts](06-prompts.md) | All four system prompts verbatim, so anyone can rebuild the engine |
 | 07 | [What was verified](07-verification.md) | Every claim in this repo, and the test that was actually run for it |
 | 08 | [Limits and outlook](08-limits-and-outlook.md) | Where the system stops working, and what comes next |
+| 09 | [How this was built, with AI](09-how-this-was-built.md) | The other AI in the room: how the repository itself was made, which models, what the agent could not do |
 
 **Short on time?** [04 · Ideas I discarded](04-discarded-ideas.md) and
-[05 · What I learned](05-learnings.md) carry most of the thinking. Every document links
-to the next one at the bottom, so you can also just start at
-[01](01-origin.md) and keep going.
+[05 · What I learned](05-learnings.md) carry most of the thinking, and
+[09 · How this was built](09-how-this-was-built.md) is the one about the process rather
+than the product. Every document links to the next one at the bottom, so you can also
+just start at [01](01-origin.md) and keep going.
 
 ## The short version
 

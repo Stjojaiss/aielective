@@ -161,13 +161,17 @@ rather than reconstructed afterwards.
 | 06 | [The prompts](docs/06-prompts.md) | All four system prompts verbatim, ready to rebuild |
 | 07 | [What was verified](docs/07-verification.md) | Every claim, and the test actually run for it |
 | 08 | [Limits and outlook](docs/08-limits-and-outlook.md) | Where it stops working, and what comes next |
+| 09 | [How this was built, with AI](docs/09-how-this-was-built.md) | The other AI in the room: the models, the setup, the workflow, and what the agent could not do |
 
 The polished artifacts are in [`portfolio/`](portfolio/): a 17 page illustrated
 [documentation PDF](portfolio/documentation.pdf), the
 [pitch deck](portfolio/presentation.pdf), and the [recorded demo](portfolio/demo/).
 
 **Short on time?** [Ideas I discarded](docs/04-discarded-ideas.md) and
-[What I learned](docs/05-learnings.md) carry most of the thinking.
+[What I learned](docs/05-learnings.md) carry most of the thinking, and
+[How this was built](docs/09-how-this-was-built.md) covers the process: this repository
+was itself written in collaboration with Claude Code, and that document says exactly how,
+with which models, and where the agent fell short.
 
 ---
 
@@ -193,6 +197,7 @@ docs/                 how the project came to be, decisions, discards, learnings
 portfolio/            documentation PDF, pitch deck, demo recording, screenshots
 .opencode/            custom agent definitions for interactive OpenCode sessions
 opencode.json         OpenCode config, Ollama as the provider
+LICENSE               MIT
 ```
 
 ## Running the scripts directly
