@@ -24,11 +24,11 @@ starts.
 
 **1. Get the project.**
 
-[**Download it as a ZIP**](https://github.com/zebraaigency-ux/aielective/archive/refs/heads/main.zip)
+[**Download it as a ZIP**](https://github.com/Stjojaiss/aielective/archive/refs/heads/main.zip)
 and unzip it, which gives you a folder called `aielective-main`. Or clone it:
 
 ```sh
-git clone https://github.com/zebraaigency-ux/aielective.git
+git clone https://github.com/Stjojaiss/aielective.git
 cd aielective
 ```
 
