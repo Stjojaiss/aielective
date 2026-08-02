@@ -1,10 +1,15 @@
----
-tags: [studium, elective, journal]
+> **Note for readers.** This is the original, unedited session journal as I wrote it in my
+> own vault while building, in German. It is kept here as the raw source rather than
+> tidied up, because a portfolio should show the actual trail.
+>
+> The translated and extended version, which also covers the sessions after M3, is
+> [02 · Build log](02-build-log.md).
+
 ---
 
 # AIElective Journal
 
-Session-Log fürs Portfolio. Pro Session: was gemacht, warum, was gelernt. Neueste unten. Siehe [[AIElective]].
+Session-Log fürs Portfolio. Pro Session: was gemacht, warum, was gelernt. Neueste unten.
 
 ## 2026-07-07 · Kickoff
 

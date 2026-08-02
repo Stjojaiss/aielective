@@ -1,6 +1,10 @@
-# Decision Log
+# 03 · Decision log
 
-Every notable decision with its reasoning. Newest at the bottom. Required for the course portfolio ("nachvollziehbar").
+Every notable decision with its reasoning and its trade-off. Written at the time the
+decision was made, newest at the bottom.
+
+For the decisions that went the other way, the things I considered and threw out, see
+[04 · Ideas I discarded](04-discarded-ideas.md).
 
 ## 2026-07-07 · Project chosen
 
@@ -54,3 +58,33 @@ Every notable decision with its reasoning. Newest at the bottom. Required for th
 
 **Decision:** http.server + one embedded HTML page, no framework, no build step.
 **Why:** The UI's only job is the demo: ask, read answer, see the path. A framework would add nothing but submission weight. Zero-dependency rule holds across the whole project.
+
+## 2026-07-22 · The graph view is drawn from the same function the agent walks
+
+**Decision:** The force-directed graph in the web UI is built from `build_graph()`, the exact function the Query Agent traverses, rather than from a separate export or a prettier derived structure.
+**Why:** A visualization that can disagree with the retrieval is worse than no visualization, because it would show a path the answer did not actually take and nobody would notice. Binding them to one function makes that class of lie impossible rather than merely unlikely.
+**Trade-off accepted:** The layout is constrained by what the real graph looks like, so the demo cannot be made to look tidier than the vault genuinely is.
+
+## 2026-07-22 · A surfaced contradiction counts as a covered answer
+
+**Decision:** When the vault holds two contradicting notes, the answer keeps `covered: true` and presents both sides, instead of falling back to "not covered by vault".
+**Why:** Found while recording the demo: the model was setting `covered: false` whenever it could not produce one clean answer, so the project's best behaviour was being displayed as a failure. Surfacing a contradiction is a successful answer from the vault. The distinction that matters is whether the vault holds the material, not whether the material agrees with itself.
+**Fixed in:** the answer prompt, by stating the rule explicitly rather than by post-processing the flag.
+
+## 2026-07-28 · One menu instead of four scripts
+
+**Decision:** `start.py` became the front door: it checks that Ollama is running, lets the user pick a model, and drives ingest, curate, query and the web UI. The four scripts remain directly callable for anyone who prefers them.
+**Why:** Every step a reviewer has to work out for themselves is a place where the project fails in someone else's hands. Knowing which of four scripts to run and which environment variable to set is exactly that kind of step.
+**Trade-off accepted:** A menu is not a compiled application. It still needs Python and Ollama present. See [04 · Ideas I discarded](04-discarded-ideas.md) for why a packaged binary was considered and dropped.
+
+## 2026-07-28 · Ship the vault with real notes in it
+
+**Decision:** The repository ships a populated `vault/`, not an empty folder.
+**Why:** A knowledge tool with an empty vault looks broken on first run, because the honest answer to every question is a refusal. With notes already present, the first question a new user asks returns a real answer with a real traversal path, and the point of the project lands inside a minute.
+**Trade-off accepted:** The shipped notes are mine, so a reviewer sees my subject matter first. Menu option 2 imports their own notes whenever they want to replace it.
+
+## 2026-08-02 · The repository is the deliverable, not the PDF
+
+**Decision:** Restructured so the full path to the product lives in `docs/` inside the repository, including a written record of discarded ideas, with the PDF and deck kept as the polished artifacts in `portfolio/`.
+**Why:** A PDF is a snapshot of one moment and it goes stale the day after it is exported. The repository is what someone clones, runs and reads afterwards. If the reasoning only exists in an attachment, it effectively stops existing once the attachment is filed away.
+**Trade-off accepted:** Some material now exists in two places, the documents here and the illustrated PDF. The documents in `docs/` are the source of truth if they ever disagree.
