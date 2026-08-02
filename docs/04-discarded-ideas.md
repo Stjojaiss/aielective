@@ -240,4 +240,6 @@ Those are not three rules I set out with. They are what the discards look like o
 are written down in one place, which is the reason writing them down was worth the
 evening.
 
-Next: [what I learned](05-learnings.md).
+---
+
+← [03 · Decision log](03-decisions.md)  ·  [All documents](README.md)  ·  [05 · What I learned](05-learnings.md) →  ·  [Run the project](../README.md)

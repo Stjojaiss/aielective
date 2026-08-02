@@ -3,16 +3,16 @@
 **A local agentic layer for a personal knowledge vault. It ingests anything, keeps itself
 clean, and answers with receipts.**
 
-Everything runs on your own hardware through Ollama. No cloud, no account, no API key, no
-cost, and nothing leaves the machine. Zero pip dependencies: the Python standard library
-only.
+`100% local` · `zero cost` · `zero pip dependencies` · `nothing leaves the machine`
 
 Vibe Coding Elective, Hochschule Darmstadt. Johannes Jaissle.
 
-![The vault as a live graph, with the notes the agent walked lit up](portfolio/demo-shots/2-local-models-why.png)
+![The system running: a question is asked, the agent walks the graph, and the notes it used light up](portfolio/demo/second-brain-demo.gif)
 
-*Ask a question and the notes the agent actually walked light up green while the rest
-dims. The path under the answer is the receipt.*
+**[Run it in three steps](#run-it-in-three-steps)** ·
+**[How it works](#what-it-actually-does)** ·
+**[How it came to be](#how-it-came-to-be)** ·
+**[The four frames that are the whole point](#the-four-frames-that-are-the-whole-point)**
 
 ---
 
@@ -52,8 +52,10 @@ That is everything. Python 3 is already on macOS and Linux, and there is nothing
 
 ### What you get
 
-`start.py` is a friendly menu. It checks that Ollama is running, lets you pick a model,
-and drives the whole system:
+![The start.py menu running in a terminal](portfolio/diagrams/menu.png)
+
+One menu drives the whole system. It checks that Ollama is running, lets you pick a
+model, and needs no configuration:
 
 | Option | What it does |
 |---|---|
@@ -64,6 +66,9 @@ and drives the whole system:
 | **5 Open the web UI** | The live graph at `localhost:8765` |
 | **6 Change model** | Switch between installed Ollama models |
 
+**Bring your own notes.** Option 2 imports markdown, text, PDF and images from any
+folder, so you can start from your own knowledge instead of an empty vault.
+
 ---
 
 ## What it actually does
@@ -72,18 +77,14 @@ Every note-taking system dies the same death. The problem is not storage and it 
 search. The problem is that nobody curates the knowledge: duplicates pile up, old notes
 contradict new ones, orphan notes go invisible.
 
+Search does not fix this. Search finds text. It cannot tell you that two notes disagree,
+it cannot merge a duplicate, and it cannot decide that an old fact was superseded. Those
+are acts of curation, not retrieval.
+
 So this is not another search box. It is an agent that does the curation a human never
 gets around to doing.
 
-```
-inbox/  ->  Ingest Agent  ->  vault/ (markdown notes, wikilink graph)
-                                 ^ |
-                                 | v
-                            Curator Agent (merge, flag, link)
-                                   |
-                                   v
-                            Query Agent (graph traversal, answer with source path)
-```
+![The architecture at a glance: any input goes through Ingest into the Vault, Query walks it, and the Curator runs on a schedule against the same vault](portfolio/diagrams/arch.png)
 
 | Agent | Job | Success looks like |
 |---|---|---|
@@ -100,6 +101,43 @@ described in [what I learned](docs/05-learnings.md).
 When two notes disagree it flags both and lists the pair in `vault/_conflicts.md` for a
 person to decide. The system is built to keep knowledge honest, not to overwrite your
 judgment with a guess.
+
+---
+
+## The four frames that are the whole point
+
+A clean graph, a surfaced contradiction, a multi hop answer with a visible path, and an
+honest refusal. All of it on a laptop, with no cloud call.
+
+### The vault as a live graph
+
+![The vault drawn as a force directed graph in the local web UI](portfolio/demo-shots/0-graph.png)
+
+Each node is an atomic note, each edge a wikilink. The picture is built from the same
+`build_graph()` function the Query Agent walks, so it cannot drift away from the actual
+retrieval.
+
+### A contradiction surfaced, not hidden
+
+![The agent reports that two notes disagree about the deadline instead of picking one](portfolio/demo-shots/1-deadline-conflict.png)
+
+Asked when the deadline is, the agent walks from `[[Coding Course Final Deadline]]` to
+`[[Presentation Date July 20]]` and reports that the two notes disagree, one saying July
+27 and the other July 20, instead of silently picking a side.
+
+### An answer with receipts
+
+![A multi hop answer with its traversal path listed underneath](portfolio/demo-shots/2-local-models-why.png)
+
+The path under the answer is the receipt. You can see exactly which notes the reasoning
+stood on, which a chunk based retrieval answer can never show.
+
+### An honest refusal
+
+![Asked for the capital of France, the system answers that it is not covered by the vault](portfolio/demo-shots/3-refused-out-of-scope.png)
+
+The underlying model knows the capital of France perfectly well. It is not in the vault,
+so the honest answer is to decline. Answers with receipts, not answers with confidence.
 
 ---
 
@@ -121,7 +159,10 @@ rather than reconstructed afterwards.
 
 The polished artifacts are in [`portfolio/`](portfolio/): a 17 page illustrated
 [documentation PDF](portfolio/documentation.pdf), the
-[pitch deck](portfolio/presentation.pdf), and a [recorded demo](portfolio/demo/).
+[pitch deck](portfolio/presentation.pdf), and the [recorded demo](portfolio/demo/).
+
+**Short on time?** [Ideas I discarded](docs/04-discarded-ideas.md) and
+[What I learned](docs/05-learnings.md) carry most of the thinking.
 
 ---
 
@@ -199,8 +240,9 @@ Comfortable on a laptop with 16 GB of memory. The 3B model runs on much less.
 
 ## Milestones
 
-- **M1 Ingest**, due 13 Jul: inbox in, clean linked notes out. Shipped 7 Jul.
-- **M2 Curator**, due 20 Jul: duplicate and contradiction pass. Shipped 7 Jul.
-- **M3 Query**, due 27 Jul: graph answers with reasoning paths, local web UI. Shipped 8 Jul.
-- **Stretch**: spoken answers via local text to speech.
-  [Deliberately not merged](docs/04-discarded-ideas.md#15-spoken-answers-via-local-text-to-speech).
+| Milestone | Due | Shipped |
+|---|---|---|
+| **M1 Ingest**, inbox in, clean linked notes out | 13 Jul | 7 Jul |
+| **M2 Curator**, duplicate and contradiction pass | 20 Jul | 7 Jul |
+| **M3 Query**, graph answers with reasoning paths, local web UI | 27 Jul | 8 Jul |
+| **Stretch**, spoken answers via local text to speech | open | [deliberately not merged](docs/04-discarded-ideas.md#15-spoken-answers-via-local-text-to-speech) |

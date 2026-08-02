@@ -19,6 +19,11 @@ just want to run it.
 | 07 | [What was verified](07-verification.md) | Every claim in this repo, and the test that was actually run for it |
 | 08 | [Limits and outlook](08-limits-and-outlook.md) | Where the system stops working, and what comes next |
 
+**Short on time?** [04 · Ideas I discarded](04-discarded-ideas.md) and
+[05 · What I learned](05-learnings.md) carry most of the thinking. Every document links
+to the next one at the bottom, so you can also just start at
+[01](01-origin.md) and keep going.
+
 ## The short version
 
 I run an Obsidian vault as a personal knowledge base and kept hitting the same wall.

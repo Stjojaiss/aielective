@@ -59,5 +59,6 @@ growing long after the course is graded. That is also why the discarded ideas we
 writing down: the next version of this will be built by someone with my notes and my
 reasoning, and that someone is me in a year, who will not remember any of it.
 
-Back to [the documentation index](README.md), or to [the main README](../README.md) to
-run it.
+---
+
+← [07 · What was verified](07-verification.md)  ·  [All documents](README.md)  ·  [Run the project](../README.md)

@@ -113,4 +113,4 @@ the moment the local first constraint stopped feeling like a sacrifice.
 
 ---
 
-Next: [the prompts](06-prompts.md).
+← [04 · Ideas I discarded](04-discarded-ideas.md)  ·  [All documents](README.md)  ·  [06 · The prompts](06-prompts.md) →  ·  [Run the project](../README.md)

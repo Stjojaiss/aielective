@@ -88,3 +88,7 @@ For the decisions that went the other way, the things I considered and threw out
 **Decision:** Restructured so the full path to the product lives in `docs/` inside the repository, including a written record of discarded ideas, with the PDF and deck kept as the polished artifacts in `portfolio/`.
 **Why:** A PDF is a snapshot of one moment and it goes stale the day after it is exported. The repository is what someone clones, runs and reads afterwards. If the reasoning only exists in an attachment, it effectively stops existing once the attachment is filed away.
 **Trade-off accepted:** Some material now exists in two places, the documents here and the illustrated PDF. The documents in `docs/` are the source of truth if they ever disagree.
+
+---
+
+← [02 · Build log](02-build-log.md)  ·  [All documents](README.md)  ·  [04 · Ideas I discarded](04-discarded-ideas.md) →  ·  [Run the project](../README.md)

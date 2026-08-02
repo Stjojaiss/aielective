@@ -175,4 +175,6 @@ Read together, the same three moves show up every time:
    covered to false". A model with no way to decline will invent something, and an
    invented answer is worse than none.
 
-Next: [what was verified](07-verification.md).
+---
+
+← [05 · What I learned](05-learnings.md)  ·  [All documents](README.md)  ·  [07 · What was verified](07-verification.md) →  ·  [Run the project](../README.md)

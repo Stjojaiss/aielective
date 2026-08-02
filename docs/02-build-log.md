@@ -154,4 +154,4 @@ most of the thinking went into things that are not in the final code at all.
 
 ---
 
-Next: [the decision log](03-decisions.md).
+← [01 · Where the idea came from](01-origin.md)  ·  [All documents](README.md)  ·  [03 · Decision log](03-decisions.md) →  ·  [Run the project](../README.md)

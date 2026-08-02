@@ -75,4 +75,6 @@ much.
   me. Genuine failures from a week of daily real use are the more honest evidence, and
   collecting them is the current work rather than a finished result.
 
-Next: [limits and outlook](08-limits-and-outlook.md).
+---
+
+← [06 · The prompts](06-prompts.md)  ·  [All documents](README.md)  ·  [08 · Limits and outlook](08-limits-and-outlook.md) →  ·  [Run the project](../README.md)

@@ -94,4 +94,6 @@ Constraint 3 looked like an arbitrary difficulty setting at the time. It turned 
 be the reason a reviewer can run this project in five minutes without a virtualenv, so
 it earned its place.
 
-Next: [the build log](02-build-log.md).
+---
+
+[All documents](README.md)  ·  [02 · Build log](02-build-log.md) →  ·  [Run the project](../README.md)
