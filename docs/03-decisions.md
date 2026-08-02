@@ -83,6 +83,14 @@ For the decisions that went the other way, the things I considered and threw out
 **Why:** A knowledge tool with an empty vault looks broken on first run, because the honest answer to every question is a refusal. With notes already present, the first question a new user asks returns a real answer with a real traversal path, and the point of the project lands inside a minute.
 **Trade-off accepted:** The shipped notes are mine, so a reviewer sees my subject matter first. Menu option 2 imports their own notes whenever they want to replace it.
 
+## 2026-08-03 · One provider seam, local by default
+
+**Decision:** All three agents now call `scripts/backend.py` instead of talking to Ollama directly. It picks a backend from the environment: an Anthropic key, an OpenAI-compatible key, or, when neither is set, local Ollama.
+**Why:** Evaluating this project required a nine gigabyte download before the first question. That is a reasonable price for adopting it and an unreasonable one for looking at it. Everything above the seam is unchanged, so the shortcut costs the project nothing architecturally.
+**Why it does not undermine the local-first claim:** local remains the default and the argued position; the cloud path is opt-in, a pasted key is held in memory for the session and never written to disk, and both the launcher and the README state that notes leave the machine in that mode. See [04 · Ideas I discarded](04-discarded-ideas.md#2-cloud-models-as-the-default), where the rejected idea was cloud *as the default*, which is still rejected.
+**Trade-off accepted:** one more file and one more code path to keep honest. Reading images stays local-only, because transcription needs a local vision model, so image ingest is skipped with a message on cloud backends.
+**Detail worth recording:** current Claude models reject `temperature` with a 400, so the Anthropic path deliberately sends no sampling parameters, unlike the Ollama path. Thinking is on by default there and shares the `max_tokens` budget with the answer, so the budget is generous and the effort level low. Neither is guesswork; both come from the current API reference.
+
 ## 2026-08-02 · The repository is the deliverable, not the PDF
 
 **Decision:** Restructured so the full path to the product lives in `docs/` inside the repository, including a written record of discarded ideas, with the PDF and deck kept as the polished artifacts in `portfolio/`.

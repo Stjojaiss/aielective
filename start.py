@@ -11,6 +11,7 @@ Zero dependencies: standard library only, same as the rest of the project.
 """
 from __future__ import annotations
 
+import getpass
 import json
 import os
 import shutil
@@ -20,6 +21,10 @@ import urllib.error
 import urllib.request
 import webbrowser
 from pathlib import Path
+
+# An API key pasted at the prompt lives here for this session only.
+# It is deliberately never written to disk.
+CLOUD_ENV: dict[str, str] = {}
 
 ROOT = Path(__file__).resolve().parent
 SCRIPTS = ROOT / "scripts"
@@ -114,7 +119,7 @@ def model_menu(installed: list[str], current: str) -> str:
 
 # ---- actions ---------------------------------------------------------------
 def run_script(name: str, model: str, *args: str) -> None:
-    env = {**os.environ, "OLLAMA_MODEL": model}
+    env = {**os.environ, **CLOUD_ENV, "OLLAMA_MODEL": model}
     subprocess.run([sys.executable, str(SCRIPTS / name), *args], env=env)
 
 
@@ -163,16 +168,55 @@ def do_serve() -> None:
         say("\nStopped the web UI.")
 
 
+# ---- cloud fallback --------------------------------------------------------
+def cloud_key() -> str | None:
+    """The API key in play, if any. Environment first, then this session."""
+    for var in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY"):
+        value = CLOUD_ENV.get(var) or os.environ.get(var, "")
+        if value.strip():
+            return var
+    return None
+
+
+def offer_cloud_key() -> bool:
+    """Let someone try the project without a 9 GB download. Session only."""
+    say()
+    say(f"{BOLD}No local model, no problem.{END} You can paste an API key instead and")
+    say("try the project right now. Two things to know before you do:")
+    say(f"  {DIM}· The key is used for this session only and is never written to disk.{END}")
+    say(f"  {DIM}· In this mode your notes ARE sent to that provider. Fine for the")
+    say(f"    demo vault shipped here; use the local setup for your own notes.{END}")
+    say()
+    say(f"{DIM}Accepted: an Anthropic key (sk-ant-...) or an OpenAI-compatible key.{END}")
+    key = getpass.getpass("Paste a key (or press Enter to skip): ").strip()
+    if not key:
+        return False
+    var = "ANTHROPIC_API_KEY" if key.startswith("sk-ant-") else "OPENAI_API_KEY"
+    CLOUD_ENV[var] = key
+    say(f"{DIM}Key accepted for this session ({var}).{END}")
+    return True
+
+
 # ---- main loop -------------------------------------------------------------
 def main() -> None:
     say()
     say(f"{BOLD}A Second Brain That Maintains Itself{END}")
-    say(f"{DIM}Local, private, yours. Nothing leaves this machine.{END}")
+    if cloud_key():
+        say(f"{DIM}Running against a cloud model. Your notes are sent to that "
+            f"provider.{END}")
+    else:
+        say(f"{DIM}Local, private, yours. Nothing leaves this machine.{END}")
+
+    if cloud_key():
+        run_menu(f"cloud model via {cloud_key()}")
+        return
 
     installed = ollama_models()
     if installed is None:
         say()
         ollama_hint()
+        if offer_cloud_key():
+            run_menu(f"cloud model via {cloud_key()}")
         return
     if not installed:
         say(f"\n{DIM}No models installed yet.{END}")
@@ -180,6 +224,10 @@ def main() -> None:
         installed = ollama_models() or []
 
     model = choose_model(installed)
+    run_menu(model, installed)
+
+
+def run_menu(model: str, installed: list[str] | None = None) -> None:
     say()
     say(f"{DIM}The vault already contains notes, so you can try 4) Ask a question right away.{END}")
     say(f"{DIM}To add your own: drop files in inbox/ and pick 1, or use 2) Import.{END}")
@@ -212,7 +260,11 @@ def main() -> None:
         elif choice == "5":
             do_serve()
         elif choice == "6":
-            model = model_menu(installed, model)
+            if installed:
+                model = model_menu(installed, model)
+            else:
+                say(f"{DIM}Nothing to switch: the cloud model is set by the key "
+                    f"and the ANTHROPIC_MODEL / OPENAI_MODEL variables.{END}")
         elif choice in ("0", "q", ""):
             say("Bye.")
             return

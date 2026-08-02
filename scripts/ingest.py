@@ -29,8 +29,9 @@ INBOX = REPO / "inbox"
 VAULT = REPO / "vault"
 PROCESSED = REPO / "processed"
 
-OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
-MODEL = os.environ.get("OLLAMA_MODEL", "qwen2.5-coder:14b")
+import backend
+
+OLLAMA_URL = backend.OLLAMA_URL
 VISION_MODEL = os.environ.get("OLLAMA_VISION_MODEL", "llava")
 
 IMAGE_SUFFIXES = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".heic")
@@ -130,6 +131,10 @@ def extract_text(path: Path) -> str | None:
     if suffix == ".pptx":
         return extract_pptx(path)
     if suffix in IMAGE_SUFFIXES:
+        if not backend.is_local():
+            print(f"  skip {path.name}: images are read by a local vision model, "
+                  f"which needs Ollama. Text formats work on any backend.")
+            return None
         if not model_available(VISION_MODEL):
             print(f"  skip {path.name}: needs a local vision model. "
                   f"Pull one, e.g.  ollama pull llava  "
@@ -171,10 +176,7 @@ def distill(text: str, filename: str, existing: list[str]) -> list[dict]:
         f"Existing notes in the vault:\n{json.dumps(existing) if existing else '(none)'}\n\n"
         f"Input file: {filename}\n---\n{text[:12000]}"
     )
-    return parse_notes(ollama_chat(MODEL, [
-        {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user", "content": prompt},
-    ]))
+    return parse_notes(backend.chat(SYSTEM_PROMPT, prompt, temperature=0.2))
 
 
 def main() -> None:
@@ -186,7 +188,7 @@ def main() -> None:
         return
 
     existing = sorted(p.stem for p in VAULT.glob("*.md"))
-    print(f"model: {MODEL} · inbox: {len(files)} file(s) · vault: {len(existing)} note(s)")
+    print(f"model: {backend.describe()} · inbox: {len(files)} file(s) · vault: {len(existing)} note(s)")
 
     for f in files:
         print(f"→ {f.name}")

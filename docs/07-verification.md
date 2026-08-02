@@ -60,6 +60,29 @@ Path:
 
 ---
 
+## Provider seam, 2026-08-03
+
+Adding a cloud backend meant touching all three agents, so the local path was re-tested
+first: a refactor that quietly breaks the default would be worse than no shortcut at all.
+
+| Check | What was run | Result |
+|---|---|---|
+| Local path unchanged, Query | `query.py "What is the Curator agent?"` after the refactor | Same answer and same traversal path as before it |
+| Local path unchanged, Curator | `curate.py` against the full 82 note vault | Flagged the planted deadline conflict, repaired 3 broken links, exit 0. Vault restored with `git checkout` afterwards |
+| Anthropic request shape | Pointed `ANTHROPIC_BASE_URL` at a local stub server and inspected the real request | `POST /v1/messages`, headers `x-api-key` and `anthropic-version: 2023-06-01`, body carries `model`, `max_tokens`, `system`, `messages`, `output_config` — and **no** `temperature`, which current Claude models reject with a 400. Thinking blocks in the reply are skipped and the text block parsed |
+| OpenAI-compatible request shape | Same stub, `OPENAI_BASE_URL` | `POST /v1/chat/completions`, `Authorization: Bearer`, body carries `model`, `messages`, `temperature` |
+| Launcher, key in environment | `ANTHROPIC_API_KEY=… python3 start.py` with Ollama unreachable | Skips the Ollama check, banner states that notes are sent to the provider, menu works |
+| Launcher, no key and no Ollama | `python3 start.py` with Ollama unreachable | Shows the install hint, then offers to take a key, warning that it is session-only and that notes leave the machine |
+| Change model on a cloud backend | Menu option 6 with a key set | Explains that the model comes from the environment instead of failing |
+
+**Not verified: a live call to a real provider.** Both cloud paths were exercised against
+a stub that returns the documented response shape, which proves the request is built
+correctly but not that a real endpoint accepts it. The request format was written from the
+current API reference rather than from memory, and the one detail most likely to bite —
+`temperature` being rejected — is handled. A first real call still needs a real key.
+
+---
+
 ## What is not verified
 
 Stated plainly, because a verification document that only lists passes is not worth

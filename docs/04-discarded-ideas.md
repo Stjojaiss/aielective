@@ -21,8 +21,8 @@ The short version: the AR idea would have put the AI work in a thin layer on top
 problem, the documentation agent had no crisp success test, the learning engine needed
 real learners over weeks, and the dashboard was coordination shopping for a use case.
 
-### 2. Cloud models through an API
-**Status:** considered, not built.
+### 2. Cloud models as the default
+**Status:** rejected as the default. Later added as an opt-in shortcut for reviewers.
 
 The obvious way to make every agent in this project work better is to point it at a
 frontier model. I ruled it out on day one for three reasons that all still hold.
@@ -36,6 +36,23 @@ small local model sits, and you only learn that by hitting it.
 
 The trade-off is real and I have not hidden it. Local models are weaker. Measuring where
 that ceiling sits became the academic result rather than an inconvenience.
+
+**What changed at submission time, and what did not.** Trying this project meant a nine
+gigabyte model download before you could ask it a single question. That is a fair price
+for someone adopting it and an unfair one for someone evaluating it for ten minutes. So
+`scripts/backend.py` now routes the same three agents to a cloud model when an API key is
+present in the environment.
+
+The decision above is unchanged: local is still the default, still what the design is
+argued from, and still the only mode I use for my own notes. The cloud path is a door for
+visitors, not a change of address. It is opt-in, a pasted key is never written to disk,
+and the launcher states plainly that in that mode the notes do leave the machine. Reading
+images still requires a local vision model, so that one capability is genuinely
+local-only.
+
+The reason this belongs in the discarded list rather than the decision log: the idea that
+was rejected — *cloud as the default* — is still rejected. What got built is a different,
+smaller thing that happens to use the same wire.
 
 ### 3. A packaged binary application
 **Status:** considered, not built. Reconsidered at submission time and dropped again.

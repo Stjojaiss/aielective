@@ -31,8 +31,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 VAULT = REPO / "vault"
 
-OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
-MODEL = os.environ.get("OLLAMA_MODEL", "qwen2.5-coder:14b")
+import backend
 
 CONTENT_PROMPT = """You curate a personal markdown knowledge vault.
 You receive every note (title, body). Two jobs:
@@ -62,21 +61,9 @@ Respond with ONLY JSON:
  "orphan_links": [{"note": "title", "related": ["Existing Title"]}]}"""
 
 
-def ollama(system: str, user: str) -> dict:
-    payload = json.dumps({
-        "model": MODEL, "stream": False,
-        "messages": [{"role": "system", "content": system},
-                     {"role": "user", "content": user}],
-        "options": {"temperature": 0.1},
-    }).encode()
-    req = urllib.request.Request(f"{OLLAMA_URL}/api/chat", data=payload,
-                                 headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=900) as resp:
-        raw = json.load(resp)["message"]["content"]
-    match = re.search(r"\{.*\}", raw, re.DOTALL)
-    if not match:
-        raise ValueError(f"no JSON in model output:\n{raw[:500]}")
-    return json.loads(match.group())
+def judge(system: str, user: str) -> dict:
+    """One narrow judgment call, answered as JSON. Local or cloud, same shape."""
+    return backend.chat_json(system, user)
 
 
 def load_notes() -> dict[str, str]:
@@ -124,13 +111,13 @@ def main() -> None:
             else:
                 broken.append((title, target))
     orphans = sorted(set(notes) - linked)
-    print(f"model: {MODEL} · vault: {len(notes)} note(s) · "
+    print(f"model: {backend.describe()} · vault: {len(notes)} note(s) · "
           f"broken links: {len(broken)} · orphans: {len(orphans)}")
 
     # --- pass 1: duplicates + contradictions ------------------------------
     digest = json.dumps([{"title": t, "body": body_of(x)[:1200]}
                          for t, x in notes.items()])
-    content = ollama(CONTENT_PROMPT, digest)
+    content = judge(CONTENT_PROMPT, digest)
 
     for m in content.get("merges", []):
         keep = m.get("keep")
@@ -166,7 +153,7 @@ def main() -> None:
 
     # --- pass 2: link hygiene (skip if nothing to do) ----------------------
     if broken or orphans:
-        hygiene = ollama(LINK_PROMPT, json.dumps({
+        hygiene = judge(LINK_PROMPT, json.dumps({
             "titles": sorted(notes),
             "broken_links": [{"note": n, "target": t} for n, t in broken],
             "orphans": orphans,

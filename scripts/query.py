@@ -21,8 +21,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 VAULT = REPO / "vault"
 
-OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
-MODEL = os.environ.get("OLLAMA_MODEL", "qwen2.5-coder:14b")
+import backend
 
 MAX_NOTES = 15   # subgraph cap sent to the model
 DEPTH = 2        # link hops from entry notes
@@ -46,21 +45,9 @@ Respond with ONLY JSON:
 {"answer": "...", "used": ["title", ...], "covered": true}"""
 
 
-def ollama(system: str, user: str) -> dict:
-    payload = json.dumps({
-        "model": MODEL, "stream": False,
-        "messages": [{"role": "system", "content": system},
-                     {"role": "user", "content": user}],
-        "options": {"temperature": 0.1},
-    }).encode()
-    req = urllib.request.Request(f"{OLLAMA_URL}/api/chat", data=payload,
-                                 headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=900) as resp:
-        raw = json.load(resp)["message"]["content"]
-    match = re.search(r"\{.*\}", raw, re.DOTALL)
-    if not match:
-        raise ValueError(f"no JSON in model output:\n{raw[:500]}")
-    return json.loads(match.group())
+def judge(system: str, user: str) -> dict:
+    """One narrow judgment call, answered as JSON. Local or cloud, same shape."""
+    return backend.chat_json(system, user)
 
 
 def load_notes() -> dict[str, str]:
@@ -113,7 +100,7 @@ def ask(question: str) -> dict:
     # Progress goes to stderr so stdout stays a clean, pipeable answer.
     # A local model takes a while; silence reads as a hang.
     step(f"routing the question over {len(notes)} notes...")
-    routing = ollama(ENTRY_PROMPT, json.dumps(
+    routing = judge(ENTRY_PROMPT, json.dumps(
         {"question": question, "titles": sorted(notes)}))
     entries = [e for e in routing.get("entries", []) if e in notes] \
         or sorted(notes)[:3]
@@ -123,7 +110,7 @@ def ask(question: str) -> dict:
 
     step(f"walking the graph from {', '.join(entries)} "
          f"({len(subgraph)} notes reached), answering...")
-    result = ollama(ANSWER_PROMPT, json.dumps(
+    result = judge(ANSWER_PROMPT, json.dumps(
         {"question": question,
          "notes": [{"title": t, "body": b} for t, b in subgraph.items()]}))
 
