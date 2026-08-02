@@ -40,17 +40,24 @@ commit it helps produce, so the repository records its own authorship. Reading i
 | Date | What was built | Model in the trailer |
 |---|---|---|
 | 7 Jul, 23:38 to 8 Jul, 00:32 | M1 Ingest, M2 Curator, M3 Query, first portfolio bundle | **Claude Fable 5** |
-| 22 Jul, 13:07 to 14:15 | Demo recording, the `covered: false` fix, the graph UI | *no trailer recorded* |
+| 22 Jul, 13:07 to 14:15 | Demo recording, the `covered: false` fix, the graph UI | *no trailer; probably Opus 4.8, from memory and not confirmed* |
 | 28 Jul, 18:14 | `start.py`, the plug-and-play launcher | **Claude Opus 4.8 (1M context)** |
 | 2 Aug, 17:06 and 17:19 | The `docs/` restructure and the front page | *no trailer recorded* |
 | 3 Aug | Progress output, the licence, and this document | **Claude Opus 5 (1M context)** |
 
 Two gaps are left in rather than tidied away. Five commits on 22 July and the first two
 of the August restructure carry no trailer, so the honest statement is that the record is
-incomplete for those sessions, not that no AI was involved. Both were caught while
-writing this table, which is the argument for writing it: a documentation habit is only
-worth something if you also report where it lapsed. The gaps could have been rewritten
-out of the history. Leaving them in is the more useful record.
+incomplete for those sessions, not that no AI was involved.
+
+For 22 July my recollection is Opus 4.8, and the table says so in exactly those terms: a
+recollection, not a record. It would have been easy to write it in as fact, since nobody
+could check it. That is precisely why it is worth marking. A project whose central claim
+is that an answer should show its source cannot quietly launder a memory into evidence in
+its own documentation.
+
+Both gaps were caught while writing this table, which is the argument for writing it: a
+documentation habit is only worth something if you also report where it lapsed. The gaps
+could have been rewritten out of the history. Leaving them in is the more useful record.
 
 ### What the timestamps say
 
@@ -147,8 +154,9 @@ thing I did not expect to learn.
 
 ## Honest limits of this account
 
-- The 22 July session and the first two commits of 2 August have no model trailer, so I
-  cannot state which model produced them.
+- The 22 July session and the first two commits of 2 August have no model trailer. For
+  22 July I believe it was Opus 4.8, but I cannot confirm it, and I have kept it labelled
+  as a recollection everywhere it appears.
 - I have not measured how much of the final code is character-for-character from the
   agent versus edited by me. My impression is that most of the code is agent-written and
   most of the *decisions* are mine, but that is an impression, not a measurement.
