@@ -11,8 +11,34 @@ Vibe Coding Elective, Hochschule Darmstadt. Johannes Jaissle.
 
 **[Run it](#run-it)** ·
 **[How it works](#how-it-works)** ·
-**[How it came to be](#how-it-came-to-be)** ·
-**[See it working](#see-it-working)**
+**[See it working](#see-it-working)** ·
+**[The pitch](#the-pitch)** ·
+**[How it came to be](#how-it-came-to-be)**
+
+---
+
+## In one minute
+
+**The problem.** I was drowning in my own notes. Duplicates piled up. Old notes
+contradicted new ones. Orphan notes vanished because nothing linked to them. And there
+was no honest answer to the simplest question: what do I actually know about this?
+
+Every tool stores knowledge. None of them curate it.
+
+**What this does.** Three agents curate it for me. Drop in anything, a PDF, a set of
+slides, even a photo of a whiteboard, and out come small linked notes, filed into what I
+already know. Then I ask, and get an answer with its source, in seconds.
+
+**Why you can trust it.** Three behaviours, and they are the whole point:
+
+- **It answers with receipts.** Every answer shows the exact notes it walked, so you can
+  check it rather than believe it.
+- **It refuses to guess.** If something is not in the vault, it says so instead of
+  inventing an answer that sounds right.
+- **It surfaces contradictions.** When two notes disagree, it tells you, rather than
+  quietly picking a side.
+
+All of it on your own machine. No cloud, no cost, no account.
 
 ---
 
@@ -72,12 +98,9 @@ A pasted key lives in memory for that session only and is never written to disk.
 
 ## How it works
 
-Every note-taking system dies the same death. The problem is not storage and it is not
-search: search finds text, but it cannot tell you that two notes disagree, merge a
-duplicate, or decide that an old fact was superseded. Those are acts of curation.
-
-So this is not another search box. It is an agent that does the curation a human never
-gets around to doing.
+Search does not fix the problem above: search finds text, but it cannot tell you that two
+notes disagree, merge a duplicate, or decide that an old fact was superseded. Those are
+acts of curation, not retrieval. So this is not another search box.
 
 ![The architecture at a glance: any input goes through Ingest into the Vault, Query walks it, and the Curator runs on a schedule against the same vault](portfolio/diagrams/arch.png)
 
@@ -135,6 +158,23 @@ honest answer is to decline.
 
 ---
 
+## The pitch
+
+Everything for the presentation lives in [`portfolio/`](portfolio/). The two PDFs open
+straight in the browser from the links below, no download needed.
+
+| | What it is |
+|---|---|
+| 📊 [**Pitch deck**](portfolio/presentation.pdf) | Seven slides, a five minute run: the problem, the three agents, what it is worth, why you can trust it, who it is for, where it goes next |
+| 📄 [**Documentation**](portfolio/documentation.pdf) | 17 illustrated pages: architecture, the system running, the key decisions, the central lesson, the evidence, the prompts |
+| 🎬 [**Demo video**](portfolio/demo/second-brain-demo.mp4) | The real thing, recorded: a question asked, the graph walked, the answer with its path |
+| 🖥️ [`pitch.html`](portfolio/pitch.html) · [`index.html`](portfolio/index.html) | The deck as a live web page, and a guided showcase. Download the repo and open them in a browser |
+
+The four [demo screenshots](portfolio/demo-shots/) and the
+[architecture diagrams](portfolio/diagrams/) are there too, reusable on their own.
+
+---
+
 ## How it came to be
 
 The full path from idea to product lives in [**`docs/`**](docs/), written while building
@@ -157,10 +197,6 @@ rather than reconstructed afterwards.
 [How this was built](docs/09-how-this-was-built.md) covers the process: this repository
 was itself written with Claude Code, and that document says how, with which models, and
 where the agent fell short.
-
-Polished artifacts in [`portfolio/`](portfolio/): a 17 page illustrated
-[documentation PDF](portfolio/documentation.pdf), the
-[pitch deck](portfolio/presentation.pdf), and the [recorded demo](portfolio/demo/).
 
 ---
 
