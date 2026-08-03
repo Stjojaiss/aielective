@@ -12,8 +12,8 @@ Vibe Coding Elective, Hochschule Darmstadt. Johannes Jaissle.
 |---|---|
 | [`documentation.pdf`](documentation.pdf) | The 17 page illustrated documentation. Problem, architecture, the three agents, the system running, key decisions, the central lesson, the stack, the evidence, the prompts, and the outlook |
 | [`documentation.html`](documentation.html) | The same document as a web page, the source the PDF was exported from |
-| [`presentation.pdf`](presentation.pdf) | The pitch deck, cut to a five minute run with backup slides for questions |
-| [`pitch.html`](pitch.html) | The live version of the deck, presentable straight from a browser |
+| [`presentation.pdf`](presentation.pdf) | The pitch deck: fifteen slides covering the problem, the three agents, three proofs from the running system, and why local |
+| [`pitch.html`](pitch.html) | An earlier version of the deck as a web page, kept as a record |
 | [`index.html`](index.html) | A guided tour page that ties the artifacts together, with the demo playing inline |
 
 ## Recordings and images
@@ -27,7 +27,7 @@ Vibe Coding Elective, Hochschule Darmstadt. Johannes Jaissle.
 | [`demo-shots/2-local-models-why.png`](demo-shots/2-local-models-why.png) | A multi hop answer with its traversal path as the receipt |
 | [`demo-shots/3-refused-out-of-scope.png`](demo-shots/3-refused-out-of-scope.png) | An honest refusal, because the fact is not in the vault |
 | [`diagrams/`](diagrams/) | Architecture, ingest pipeline, query walk, graph hero and menu diagrams |
-| [`deck/`](deck/) | The seven pitch slides exported as PNGs, so they render inline on GitHub |
+| [`deck/`](deck/) | The fifteen pitch slides exported as JPEGs, so they render inline on GitHub |
 | [`webui-screenshot.png`](webui-screenshot.png) | The earliest web UI, kept as a record of the first version |
 
 Those four demo shots together are the whole thesis in four frames: a clean graph, a

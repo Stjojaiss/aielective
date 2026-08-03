@@ -160,19 +160,28 @@ honest answer is to decline.
 
 ## The pitch
 
-The whole argument in seven slides. They are images, so they render right here — nothing
-to download, nothing to open.
+The whole argument in fifteen slides: the problem, the three agents one at a time, three
+proofs from the running system, and why a small local model was the right call. They are
+images, so they render right here — nothing to download, nothing to open.
 
 <details>
-<summary><b>The deck, slide by slide</b> — problem, idea, what it is worth, why you can trust it, who it is for, what comes next</summary>
+<summary><b>The deck, slide by slide</b> — problem · three agents · three proofs · why local</summary>
 
-![Title slide: A second brain that maintains itself. A knowledge vault that sorts itself and answers only with proof. Fully local.](portfolio/deck/slide-1.png)
-![Motivation: I was drowning in my own notes. Duplicates piled up, old notes contradicted new ones, orphan notes vanished. Every tool stores knowledge, none of them curate it.](portfolio/deck/slide-2.png)
-![The idea: three agents that curate for me. Ingest, Curator, Query.](portfolio/deck/slide-3.png)
-![What it is worth: drop in anything, it sorts itself. A PDF, a screenshot, even a photo of a whiteboard.](portfolio/deck/slide-4.png)
-![Why you can trust it: it answers with receipts, it refuses to guess, it surfaces contradictions.](portfolio/deck/slide-5.png)
-![Who it is for: students and researchers, writers and consultants, privacy-bound work.](portfolio/deck/slide-6.png)
-![Where it goes next: a model picker and a packaged app, one-click import, spoken answers.](portfolio/deck/slide-7.png)
+![Title: A second brain that maintains itself. A personal knowledge vault that curates itself and answers only with proof. Fully local.](portfolio/deck/slide-01.jpg)
+![Every note app dies the same death: duplicates pile up, old notes contradict new ones, orphan notes vanish, and there is no honest answer to what do I actually know about this.](portfolio/deck/slide-02.jpg)
+![Tools store knowledge. Nobody curates it.](portfolio/deck/slide-03.jpg)
+![100% local, zero cost, private by design. No cloud, nothing leaves the machine.](portfolio/deck/slide-04.jpg)
+![Three agents, one loop: Ingest turns any input into atomic linked notes, the Vault and Curator maintain the knowledge graph, Query walks the graph and answers with a path.](portfolio/deck/slide-05.jpg)
+![Agent 1: drop anything in, get atomic notes out. Any format in, one note per idea out, zero manual formatting.](portfolio/deck/slide-06.jpg)
+![Agent 2: the vault cleans itself, you stay the judge. Merge duplicates, flag contradictions without ever resolving them, retarget broken links. Graph work is plain Python, the model only judges, and Git makes every run reviewable.](portfolio/deck/slide-07.jpg)
+![Agent 3: it walks the graph, not the text. Pick one to three entry notes, walk exactly two hops in plain Python, answer from that subgraph only. The links you already write are the retrieval index: no embeddings, no vector store.](portfolio/deck/slide-08.jpg)
+![Not another chatbot. It answers with receipts: every answer shows the exact notes it used, so you can check it instead of trusting it.](portfolio/deck/slide-09.jpg)
+![Proof 1, multi-hop retrieval: asked why the project uses local models, the answer is traced across two linked notes rather than derived from a single lucky text chunk.](portfolio/deck/slide-10.jpg)
+![Proof 2, refusal to guess: asked for the capital of France, the system says it is not covered. Refused, not guessed. The vault is the only source of truth.](portfolio/deck/slide-11.jpg)
+![Proof 3, surfacing contradictions: a planted date conflict between July 20 and July 27 is surfaced instantly with the path to both conflicting notes, instead of being silently resolved.](portfolio/deck/slide-12.jpg)
+![Standard RAG solves reading. The Vault solves knowing: proves and refuses instead of guessing, surfaces conflicts instead of ignoring them, keeps continuous memory hygiene instead of a static pile.](portfolio/deck/slide-13.jpg)
+![Small models just need narrower jobs. OpenCode hosts the agents, Ollama runs the models locally, the Python standard library does the rest. The first Curator missed a conflict; splitting the work into deterministic Python plus one narrow model call fixed it instantly.](portfolio/deck/slide-14.jpg)
+![For anyone whose knowledge outgrows their memory: students and researchers, writers and consultants, privacy-bound work in law, medicine and therapy. Privacy, zero cost and real small-model skill: a choice, not a fallback.](portfolio/deck/slide-15.jpg)
 
 </details>
 
@@ -180,10 +189,10 @@ Everything else lives in [`portfolio/`](portfolio/):
 
 | | What it is |
 |---|---|
-| 📊 [Pitch deck, PDF](portfolio/presentation.pdf) | The seven slides above, for presenting |
+| 📊 [Pitch deck, PDF](portfolio/presentation.pdf) | The fifteen slides above, for presenting |
 | 📄 [Documentation, PDF](portfolio/documentation.pdf) | 17 illustrated pages: architecture, the system running, the key decisions, the central lesson, the evidence, the prompts |
 | 🎬 [Demo video](portfolio/demo/second-brain-demo.mp4) | The real thing, recorded: a question asked, the graph walked, the answer with its path |
-| 🖥️ [`pitch.html`](portfolio/pitch.html) · [`index.html`](portfolio/index.html) | The deck as a live web page, and a guided showcase, for opening in a browser |
+| 🖥️ [`index.html`](portfolio/index.html) · [`pitch.html`](portfolio/pitch.html) | A guided showcase page, and an earlier HTML version of the deck. Open them in a browser |
 
 GitHub does not preview PDFs, so those two download rather than open. The
 [demo screenshots](portfolio/demo-shots/) and [architecture diagrams](portfolio/diagrams/)
