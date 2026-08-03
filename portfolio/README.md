@@ -27,6 +27,7 @@ Vibe Coding Elective, Hochschule Darmstadt. Johannes Jaissle.
 | [`demo-shots/2-local-models-why.png`](demo-shots/2-local-models-why.png) | A multi hop answer with its traversal path as the receipt |
 | [`demo-shots/3-refused-out-of-scope.png`](demo-shots/3-refused-out-of-scope.png) | An honest refusal, because the fact is not in the vault |
 | [`diagrams/`](diagrams/) | Architecture, ingest pipeline, query walk, graph hero and menu diagrams |
+| [`deck/`](deck/) | The seven pitch slides exported as PNGs, so they render inline on GitHub |
 | [`webui-screenshot.png`](webui-screenshot.png) | The earliest web UI, kept as a record of the first version |
 
 Those four demo shots together are the whole thesis in four frames: a clean graph, a

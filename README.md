@@ -160,18 +160,34 @@ honest answer is to decline.
 
 ## The pitch
 
-Everything for the presentation lives in [`portfolio/`](portfolio/). The two PDFs open
-straight in the browser from the links below, no download needed.
+The whole argument in seven slides. They are images, so they render right here — nothing
+to download, nothing to open.
+
+<details>
+<summary><b>The deck, slide by slide</b> — problem, idea, what it is worth, why you can trust it, who it is for, what comes next</summary>
+
+![Title slide: A second brain that maintains itself. A knowledge vault that sorts itself and answers only with proof. Fully local.](portfolio/deck/slide-1.png)
+![Motivation: I was drowning in my own notes. Duplicates piled up, old notes contradicted new ones, orphan notes vanished. Every tool stores knowledge, none of them curate it.](portfolio/deck/slide-2.png)
+![The idea: three agents that curate for me. Ingest, Curator, Query.](portfolio/deck/slide-3.png)
+![What it is worth: drop in anything, it sorts itself. A PDF, a screenshot, even a photo of a whiteboard.](portfolio/deck/slide-4.png)
+![Why you can trust it: it answers with receipts, it refuses to guess, it surfaces contradictions.](portfolio/deck/slide-5.png)
+![Who it is for: students and researchers, writers and consultants, privacy-bound work.](portfolio/deck/slide-6.png)
+![Where it goes next: a model picker and a packaged app, one-click import, spoken answers.](portfolio/deck/slide-7.png)
+
+</details>
+
+Everything else lives in [`portfolio/`](portfolio/):
 
 | | What it is |
 |---|---|
-| 📊 [**Pitch deck**](portfolio/presentation.pdf) | Seven slides, a five minute run: the problem, the three agents, what it is worth, why you can trust it, who it is for, where it goes next |
-| 📄 [**Documentation**](portfolio/documentation.pdf) | 17 illustrated pages: architecture, the system running, the key decisions, the central lesson, the evidence, the prompts |
-| 🎬 [**Demo video**](portfolio/demo/second-brain-demo.mp4) | The real thing, recorded: a question asked, the graph walked, the answer with its path |
-| 🖥️ [`pitch.html`](portfolio/pitch.html) · [`index.html`](portfolio/index.html) | The deck as a live web page, and a guided showcase. Download the repo and open them in a browser |
+| 📊 [Pitch deck, PDF](portfolio/presentation.pdf) | The seven slides above, for presenting |
+| 📄 [Documentation, PDF](portfolio/documentation.pdf) | 17 illustrated pages: architecture, the system running, the key decisions, the central lesson, the evidence, the prompts |
+| 🎬 [Demo video](portfolio/demo/second-brain-demo.mp4) | The real thing, recorded: a question asked, the graph walked, the answer with its path |
+| 🖥️ [`pitch.html`](portfolio/pitch.html) · [`index.html`](portfolio/index.html) | The deck as a live web page, and a guided showcase, for opening in a browser |
 
-The four [demo screenshots](portfolio/demo-shots/) and the
-[architecture diagrams](portfolio/diagrams/) are there too, reusable on their own.
+GitHub does not preview PDFs, so those two download rather than open. The
+[demo screenshots](portfolio/demo-shots/) and [architecture diagrams](portfolio/diagrams/)
+are in there as well, reusable on their own.
 
 ---
 
